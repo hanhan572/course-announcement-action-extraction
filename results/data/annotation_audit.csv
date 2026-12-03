@@ -1,0 +1,224 @@
+announcement_id,family,text,tasks,deadlines,normalized,correct,corrected,notes,auditor
+syn_b00009_4,ambiguous_deadline,"Hi all,
+
+I hope your final weeks are going smoothly and the semester isn't crushing you. I read the last round of portfolios tonight, and they impressed me. Please submit your final portfolio reflection in the next couple of weeks. I'll post the exact cutoff once the registrar confirms the exam schedule. You can find the prompt on the assignments page. A good reflection is thoughtful and honest. Thank you for an inspiring semester.
+
+Sincerely,
+[Instructor Name]",submit your final portfolio reflection,in the next couple of weeks,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00000_3,ambiguous_deadline,"Friends, the printmaking show is shaping up nicely! I need everyone to send me their artist statement in the next few days. A couple of lines is plenty, so don't stress. Come grab a coffee in the studio if you want to talk it through.",send me their artist statement,in the next few days,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00111_1,ambiguous_deadline,"Dear students,
+- Submit your market analysis memo in the coming days.
+- Confirm your presentation slot at some point this weekend.
+Regards,
+[Your TA]",Submit your market analysis memo; Confirm your presentation slot,in the coming days; some point this weekend,None; None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00080_1,ambiguous_deadline,- Reminder: bring your signed safety agreement to the lab soon.,bring your signed safety agreement to the lab,soon,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00057_3,ambiguous_deadline,"- Complete the course reflection sometime soon
+- A firm date will be announced.",Complete the course reflection,sometime soon,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00067_2,conditional_tasks,"- Graduate students: submit a one-page literature summary by April 8.
+- Undergraduates are exempt.",submit a one-page literature summary,April 8,2026-04-08,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00058_3,conditional_tasks,"Friends, if your survey team hasn't coded its responses yet, please finish coding the responses by November 4.",finish coding the responses,November 4,2026-11-04,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00058_1,conditional_tasks,"Quick note: students who missed the vaccination data lab need to complete the makeup module by August 19, while those who attended are all set.",complete the makeup module,August 19,2026-08-19,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00149_0,conditional_tasks,"Hi all,
+
+If you missed Monday's quiz, you need to schedule a makeup slot with me by September 22. Everyone who attended can skip this step. Let me know if you have any trouble finding a time.
+
+Thanks,
+[Instructor]",schedule a makeup slot with me,September 22,2026-09-22,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00014_4,conditional_tasks,- Students who want an incomplete must email me a request by June 30; everyone else is all set.,email me a request,June 30,2026-06-30,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00007_3,cross_sentence_deadline,"Hi all, summer reading time!
+- Pick one memoir from the list and write a half-page response.
+- Responses are due June 5, no extensions please.
+- Have fun with the reading!",Pick one memoir from the list and write a half-page response,June 5,2026-06-05,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00059_1,cross_sentence_deadline,"- Write a short summary of the sampling chapter.
+- The deadline is Wednesday, September 24.
+- One page is plenty.
+- The TA grades on completeness.",Write a short summary of the sampling chapter,"Wednesday, September 24",2025-09-24,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00100_2,cross_sentence_deadline,"Midterm Review Survey
+Complete the short survey about which topics need more review. Responses are needed by Tuesday.",Complete the short survey about which topics need more review,Tuesday,2026-04-28,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00100_4,cross_sentence_deadline,"Final Project Proposal
+Upload your proposal outline to the shared folder. It is due tomorrow.",Upload your proposal outline to the shared folder,tomorrow,2026-05-28,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00202_4,cross_sentence_deadline,"Hi everybody, quick wrap-up of today. We finished the Silk Road unit, and I will post the slides tonight. Now for what you owe me. Please finalize your group presentation outline and send it to me. The cutoff is next Monday. Group slots are in the spreadsheet. Have a good one!",finalize your group presentation outline and send it to me,next Monday,2025-11-17,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00040_4,implicit_instructions,"Midterm Make-up
+Students who missed the first exam will sit the make-up session on Monday, May 18 at 9:00 am in Room 110. Seating is assigned alphabetically.
+Note
+Calculators are not needed.",sit the make-up session,"Monday, May 18 at 9:00 am",2026-05-18T09:00:00-05:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00130_1,implicit_instructions,Western blot quantification expected by Friday. The reagent list is posted under Files. Professor Okafor is hosting a seminar next month.,Western blot quantification,Friday,2026-03-13,minor_issue,no,task span is a noun phrase (no verb); acceptable under implicit-assignment convention,"Claude (Claude Code), not a human annotator"
+syn_b00173_4,implicit_instructions,"Dear students,
+
+The poetry workshop begins soon. Participation will count toward the final grade. Each student is expected to bring a printed copy of the poem to the workshop on Monday. Poems should be no longer than thirty lines. Anonymous feedback will be collected. Further details follow in class.",bring a printed copy of the poem to the workshop,Monday,2025-09-15,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00130_4,implicit_instructions,Enzyme kinetics write-up needed Friday. Centrifuge is down for repair. Backup spins happen in Room 3. Sorry for the hassle.,Enzyme kinetics write-up,Friday,2026-11-13,minor_issue,no,task span is a noun phrase (no verb); acceptable under implicit-assignment convention,"Claude (Claude Code), not a human annotator"
+syn_b00178_3,implicit_instructions,"Hi there, I'll be expecting everyone's survey results in the shared folder by tomorrow at 9:00 am, thanks a bunch!",I'll be expecting everyone's survey results in the shared folder,tomorrow at 9:00 am,2026-02-26T09:00:00-08:00,minor_issue,no,task span not minimal ('I'll be expecting ...'); borderline,"Claude (Claude Code), not a human annotator"
+syn_b00122_0,informational_only,"Hey everyone! I hope the week is treating you kindly. I wanted to share that the guest speaker from the regional farmers cooperative will join us during Thursday's lecture. She has spent years studying how small producers set prices, so it should connect nicely to our unit on market power. The recording will be posted afterward for anyone who can't make it. Also, the teaching assistants have updated the slides for chapter 6, and they are now in the Files section. Nothing else is changing on the syllabus right now. Enjoy the rest of your Monday!",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00035_0,informational_only,"- The epidemiology lecture on May 4 will be held in Hall B instead of the usual room.
+- Recordings will be available on the course site afterward.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00062_0,informational_only,"- The studio will be closed on Saturday for floor repairs.
+- Our next gallery exhibition opens on October 24.
+- New oil paints have arrived in the supply room.
+- Professor Wen Castellan will hold open critique hours on Wednesdays.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00155_4,informational_only,"- Happy Sunday, linear algebra fans, and thanks for such a lively summer session!
+- Grades for the final project were released on July 3.
+- The campus bookstore has extra copies of the textbook in stock.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00129_3,informational_only,"Hey there, class! Thanks for the energy during our discussion of judicial review this morning, and a special shout-out to the group that brought up that landmark case with such enthusiasm. The teaching assistant mentioned that the discussion section rooms have changed to the second floor, and signs will be posted on the doors. Coffee is on me at the student cafe on Friday, although there is no sign-up and no obligation to attend. It is shaping up to be a wonderful term!",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00143_1,missing_deadline,"# Poetry Unit
+Everyone must post a sestina to the discussion board.
+# Feedback
+Respond to two classmates' poems.",post a sestina to the discussion board; Respond to two classmates' poems,,None; None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00095_0,missing_deadline,"Hello class,
+
+Please review the confidence interval examples I uploaded to the course page. You should also complete the practice set on hypothesis testing. Let me know if anything is unclear.
+
+[Instructor Name]",review the confidence interval examples I uploaded to the course page; complete the practice set on hypothesis testing,,None; None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00116_3,missing_deadline,"Course Notes:
+- Students are asked to revise their literature review according to the feedback provided.
+- Grades are posted in the portal.",revise their literature review,,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00156_4,missing_deadline,"Hi all,
+
+- Write a one-page summary of the externalities reading
+- Email me your preferred presentation topic
+
+Cheers,
+[Instructor]",Write a one-page summary of the externalities reading; Email me your preferred presentation topic,,None; None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00055_4,missing_deadline,Students are expected to prepare a presentation on a Romantic poet and share the slides with the class. Presentation order will be arranged separately.,prepare a presentation on a Romantic poet and share the slides with the class,,None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00063_1,mixed_long,"Hi all, quick roundup after today's lecture!
+- Quiz 3 opens tomorrow and covers loops.
+- Please complete the pair programming survey by June 26.
+- Our guest TA, Marcus Bell, will hold extra help hours on Thursday.
+- Don't forget to push your Lab 5 code to the class repository by 11:59 pm today.",complete the pair programming survey; push your Lab 5 code to the class repository,June 26; 11:59 pm today,2026-06-26; 2026-06-23T23:59:00-04:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00183_0,mixed_long,"Hey everyone, hope the weekend treated you well and the leaves are looking gorgeous wherever you are! Here is the quick rundown for the week:
+- Please submit Problem Set 3 on consumer choice on Thursday.
+- The guest lecture on behavioral economics happens Wednesday, and there is nothing to prepare.
+- Our TA is running a review session that is totally optional but usually very helpful.",submit Problem Set 3 on consumer choice,Thursday,2025-10-09,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00063_2,mixed_long,"Hello class, welcome to the first full week!
+- Install Python 3.12 and VS Code before our first lab.
+- Submit Homework 1 by Wednesday, August 26.
+- Our TA team will be in the help room on Fridays.
+- The syllabus quiz is optional but worth a little extra credit.",Install Python 3.12 and VS Code; Submit Homework 1,"Wednesday, August 26",None; 2026-08-26,minor_issue,no,'before our first lab' is an unannotated temporal constraint for the install task; borderline,"Claude (Claude Code), not a human annotator"
+syn_b00179_2,mixed_long,"- Peer review packets went out this morning.
+- Complete the peer review by Friday at 6:00 pm.
+- Upload your project draft by November 10.",Complete the peer review; Upload your project draft,Friday at 6:00 pm; November 10,2026-11-06T18:00:00-06:00; 2026-11-10,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00179_1,mixed_long,"- Quiz 1 scores are in, and the class average was strong.
+- Submit your Quiz 1 corrections by Wednesday.
+- Fill out the midterm room survey when you have a moment.",Submit your Quiz 1 corrections; Fill out the midterm room survey,Wednesday,2026-01-21; None,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00098_3,multi_task_multi_deadline,"- Welcome back, everyone, I'm so excited for this semester! Please buy or borrow the textbook by Wednesday.
+- Complete the diagnostic quiz on Friday at 10:00 pm, it's short.
+- Introduce yourself on the forum by September 8.",buy or borrow the textbook; Complete the diagnostic quiz; Introduce yourself on the forum,Wednesday; Friday at 10:00 pm; September 8,2026-09-02; 2026-09-04T22:00:00-04:00; 2026-09-08,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00008_0,multi_task_multi_deadline,"Dear students,
+
+I hope you are all surviving the end-of-term crunch. Thank you for such lively discussion of the commerce clause cases last week. Before we wrap up, I need a few things from you. First, submit your moot court brief outline to the course drop box by Monday. Second, complete the peer evaluation form for your oral argument partner by May 4. Both items will factor into your final participation score. If you foresee any difficulty with either, please contact me early. Wishing you a restful weekend.
+
+Regards,
+[Professor Name]",submit your moot court brief outline to the course drop box; complete the peer evaluation form for your oral argument partner,Monday; May 4,2026-04-27; 2026-05-04,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00159_3,multi_task_multi_deadline,Register for the field site visit by June 10; submit your vaccination records by June 12.,Register for the field site visit; submit your vaccination records,June 10; June 12,2026-06-10; 2026-06-12,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00204_3,multi_task_multi_deadline,"Late-night reminder from your favorite lab instructor: finish writing up the spectroscopy results by noon tomorrow, drop your lab notebook off in my mailbox on Monday, and sign up for a final presentation slot by 11:59 pm on December 1, because slots fill up fast.",finish writing up the spectroscopy results; drop your lab notebook off in my mailbox; sign up for a final presentation slot,noon tomorrow; Monday; 11:59 pm on December 1,2026-11-20T12:00:00-08:00; 2026-11-23; 2026-12-01T23:59:00-08:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00032_0,multi_task_multi_deadline,"- Submit Lab 5 by Sunday.
+- Take the Unit 2 quiz by Tuesday.
+- Upload your project outline by March 6.
+- Have a great weekend.",Submit Lab 5; Take the Unit 2 quiz; Upload your project outline,Sunday; Tuesday; March 6,2026-03-01; 2026-03-03; 2026-03-06,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00168_4,multi_task_shared_deadline,"Early bird update from me: for the upcoming presentations you each need to sign up for a presentation slot and send your partner your source list, so please get both done before the end of tomorrow.",sign up for a presentation slot; send your partner your source list,tomorrow,2025-11-14; 2025-11-14,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00028_0,multi_task_shared_deadline,"- Read Chapter 4, complete Problem Set 2, and sign up for a recitation slot by Friday.
+- Lecture slides are posted in the Files tab.
+- Come with questions about elasticity on Wednesday.",Read Chapter 4; complete Problem Set 2; sign up for a recitation slot,Friday,2026-08-07; 2026-08-07; 2026-08-07,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00110_3,multi_task_shared_deadline,"Merry Christmas Eve! When you get back from break, you'll need to read Act 1 of the play and write a one-paragraph prediction; both are due January 6.",read Act 1 of the play; write a one-paragraph prediction,January 6,2026-01-06; 2026-01-06,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00168_2,multi_task_shared_deadline,"Weekend greetings, everyone, I know it's a lazy Saturday but for the record you'll want to submit your annotated bibliography and upload the timeline poster, both of which are due Tuesday, October 14.",submit your annotated bibliography; upload the timeline poster,"Tuesday, October 14",2025-10-14; 2025-10-14,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00073_0,multi_task_shared_deadline,"Project milestone reminder. Please finalize your dataset, train the baseline model, and write up the results by Wednesday, August 12. Questions go to the forum.",finalize your dataset; train the baseline model; write up the results,"Wednesday, August 12",2026-08-12; 2026-08-12; 2026-08-12,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00012_3,negation,"Safety Briefing Update
+Nobody needs to resubmit the signed safety form, since I already have every copy. Lab 1 write-ups are not due this week.
+Next Steps
+The first write-up will be assigned in two weeks.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00012_0,negation,"Lab 6 Changes
+The pre-lab quiz is waived this week, so there is no need to complete it. Written reports are not required for the pendulum lab either.
+Looking Ahead
+We will begin the spring-constant experiment next session.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00046_4,negation,"Early note. You are not required to read the epilogue. The Austen quiz is cancelled. Instead, write a short reflection on Emma and email it to me by Wednesday. One page is enough. Class meets as usual. Coffee is on me.",write a short reflection on Emma and email it to me,Wednesday,2026-09-23,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00074_2,negation,"Hello again, public health folks! Here is what is happening:
+- No need to attend the Thursday seminar if you have a clinic shift.
+- Please complete the module 6 quiz by 6:00 pm on Sunday, March 22.
+- You are not required to read the appendix, but it is interesting.
+- There is no penalty for skipping the poll.",complete the module 6 quiz,"6:00 pm on Sunday, March 22",2026-03-22T18:00:00-05:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00015_0,negation,"- No need to bring your lab coat to the review session.
+- The mechanisms handout does not have to be turned in.
+- Questions go to your TA.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00146_4,optional_instructions,"Hello and happy weekend! Whenever you have a spare moment, the optional practice exam on the Commerce Clause is up, and I would love it if some of you tried it. The only required item is that you email me your signed seminar agreement by Monday, March 30, and then we are all set.",email me your signed seminar agreement,"Monday, March 30",2026-03-30,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00081_2,optional_instructions,"- Complete the online safety quiz by Monday.
+- Practice mechanism drawing with the optional flashcard deck.
+- Recommended: read the Grignard reaction handout.",Complete the online safety quiz,Monday,2026-06-22,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00174_3,optional_instructions,"- Bringing a calculator to the midterm is optional.
+- Required: send in your project abstract by July 31.",send in your project abstract,July 31,2026-07-31,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00161_0,optional_instructions,"Hi everyone, I loved seeing all your charcoal sketches in studio last week, and if you feel like it you could wander through the gallery's new exhibit this weekend, but the one thing you actually have to do is upload photos of your finished still life to the course page by Friday.",upload photos of your finished still life to the course page,Friday,2026-09-25,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00177_3,optional_instructions,"- Submit the error-analysis worksheet by Friday, March 27.
+- Optional: attend the Thursday tutoring hour.",Submit the error-analysis worksheet,"Friday, March 27",2026-03-27,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00162_1,revised_or_canceled,"Course Logistics
+
+The diagnostic worksheet is no longer due on the first day. Complete the diagnostic worksheet by Tuesday, August 25, which is the new due date. Office hours begin the following week.",Complete the diagnostic worksheet,"Tuesday, August 25",2026-08-25,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00083_0,revised_or_canceled,"- Good news: you now have until Monday to submit your close-reading essay, not Friday.",submit your close-reading essay,Monday,2026-10-19,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00162_2,revised_or_canceled,"Midterm Review Changes
+
+The in-class review session has been cancelled. The deadline to turn in your eigenvalue practice set has moved to 5:00 pm on Monday, November 10.",turn in your eigenvalue practice set,"5:00 pm on Monday, November 10",2025-11-10T17:00:00-08:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00162_0,revised_or_canceled,"Homework 5 Update
+
+The deadline for Homework 5 has been extended. Please submit Homework 5 on Gradescope by March 20 instead of March 16. Quiz 3 is cancelled.",submit Homework 5 on Gradescope,March 20,2026-03-20,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00093_1,revised_or_canceled,"- The in-class debate on the French Revolution is cancelled.
+- No preparation is required.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00051_4,single_task_explicit_date,Lab 8 report reminder. Upload your lab write-up to Canvas by December 1. Use the template. Data files are zipped. Late penalty is 10 percent. Happy Thanksgiving.,Upload your lab write-up to Canvas,December 1,2025-12-01,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00018_4,single_task_explicit_date,"Hey there, hope the weekend is going well! Our spring-constant experiment results look really promising. When you have a moment, please submit your data table by December 5th. Thanks, and enjoy the weekend!",submit your data table,December 5th,2025-12-05,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00036_1,single_task_explicit_date,"Dear students,
+
+Here is what you need to know for this week.
+- You are required to turn in your map worksheet on the Ottoman Empire by February 20.
+- Late submissions lose half credit.
+
+Kind regards,
+[Your Instructor]",turn in your map worksheet on the Ottoman Empire,February 20,2026-02-20,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00051_1,single_task_explicit_date,Homework 3 posted. Submit Homework 3 by August 3. Covers confidence intervals. Solutions release after. Office hours Tuesday 4 pm. Bring questions if any.,Submit Homework 3,August 3,2026-08-03,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00036_0,single_task_explicit_date,"Hi everyone,
+
+A few notes before the Thanksgiving break.
+- Please submit your primary source analysis on the Silk Road by November 24 at 11:59 pm.
+- The prompt and rubric are on the assignments page.
+- Office hours continue as usual.
+
+Best,
+[Instructor Name]",submit your primary source analysis on the Silk Road,November 24 at 11:59 pm,2025-11-24T23:59:00-08:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00210_0,single_task_relative_date,"## Watercolor Unit
+Bring your finished landscape study to class tomorrow.",Bring your finished landscape study to class,tomorrow,2026-06-19,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00166_3,single_task_relative_date,"Team Formation
+
+Context
+The final project is a group effort, and teams of three or four work best. Some of you have already found partners. Others can use the forum to connect.
+
+Required step
+Send me your project team roster this Friday. List full names and preferred contact emails.
+
+After that
+I will confirm topics next week.",Send me your project team roster,this Friday,2026-04-10,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00142_4,single_task_relative_date,"- Lecture slides were updated
+- Turn in the matrix-factorization worksheet in two days",Turn in the matrix-factorization worksheet,in two days,2026-03-02,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00132_3,single_task_relative_date,"Hello, coders! I hope your Thursday went smoothly. Go ahead and turn in the recursion worksheet in two days, ideally after a good night of sleep. Happy debugging!",turn in the recursion worksheet,in two days,2026-02-14,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00158_1,single_task_relative_date,"Hello,
+
+I need you to post your response to the Ottoman reading on the forum tomorrow. Choose any one of the three prompts. Replies to classmates are welcome but not needed.
+
+Regards,
+[Name]",post your response to the Ottoman reading on the forum,tomorrow,2026-06-18,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00016_2,time_of_day_deadline,"Hello, hello, everyone! It's already the middle of January and the term is flying. Thank you for the great questions during lecture today about dictionaries. I want to remind you that the short quiz on dictionaries is open now. You are required to finish the quiz on the course site by tomorrow at 4:00 pm. It's open-note but you have to work alone. If the site acts up, take a screenshot and email me right away. Good luck, you'll do great!",finish the quiz on the course site,tomorrow at 4:00 pm,2026-01-15T16:00:00-08:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00054_4,time_of_day_deadline,"Hope the turkey was good, folks! When you're back, submit your screenplay scene through the portal by 7:30 pm on December 3. I'm excited to read them.",submit your screenplay scene through the portal,7:30 pm on December 3,2025-12-03T19:30:00-05:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00002_4,time_of_day_deadline,"Good morning, wonderful physicists, I hope your Saturday is off to a slow and peaceful start! Just a reminder that you should scan and post your photoelectric effect notebook pages to the shared drive by Sunday at 6:00 pm. If your scanner is acting up, the library has a good one on the second floor. Have a great weekend and thanks again for all your hard work this term!",scan and post your photoelectric effect notebook pages to the shared drive,Sunday at 6:00 pm,2026-07-26T18:00:00-07:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00106_0,time_of_day_deadline,"Studio Updates
+- Submit your charcoal figure drawings to the critique folder by 9:00 am on Monday.
+- Upload a photo of your ceramic bowl by 3:30 pm on Tuesday.
+- Sign the kiln safety log before 5:00 pm today.
+- The print room is open until 8:00 pm this week.
+- Our guest speaker arrives at 2:00 pm on Thursday.
+- Please return borrowed easels by 4:15 pm on Friday.
+- The studio will be locked all weekend.",Submit your charcoal figure drawings to the critique folder; Upload a photo of your ceramic bowl; Sign the kiln safety log; return borrowed easels,9:00 am on Monday; 3:30 pm on Tuesday; 5:00 pm today; 4:15 pm on Friday,2026-10-26T09:00:00-05:00; 2026-10-27T15:30:00-05:00; 2026-10-22T17:00:00-05:00; 2026-10-23T16:15:00-05:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00134_1,time_of_day_deadline,"- Post your reaction to the commerce clause reading by 11:59 pm tonight.
+- Replies to classmates are encouraged but optional.
+- Posts are graded on thoughtfulness.",Post your reaction to the commerce clause reading,11:59 pm tonight,2026-02-05T23:59:00-08:00,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00079_4,unrelated_dates,"Hi team, the teaching assistant Noor Halvorsen will be away on May 18 and May 19, so her office hours are suspended. Regards, [Instructor Name]",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00026_3,unrelated_dates,"Good morning, all, and happy almost-Thanksgiving! Our class will not meet on Thursday because of the holiday, and the department office is closed until Monday. If you want to chat about spectroscopy, I will be around during office hours on December 1. Please remember to wear closed-toe shoes at the next lab.",wear closed-toe shoes at the next lab,,None,minor_issue,no,'wear closed-toe shoes at the next lab' borderline required action; deadline null by convention,"Claude (Claude Code), not a human annotator"
+syn_b00069_2,unrelated_dates,"Just a friendly note that I will be holding open lab hours every Tuesday afternoon through August, so feel free to drop in with questions, and the teaching assistant Priya Nandakumar will be around on July 30 as well.",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00120_0,unrelated_dates,"Hi all,
+Just a heads-up that my office hours will run Wednesdays from 2:00 to 3:30 for the rest of the semester. Last week's guest lecture on vaccine hesitancy is now posted in Files if you want the recording.
+Best,
+[Instructor]",,,,yes,no,,"Claude (Claude Code), not a human annotator"
+syn_b00195_3,unrelated_dates,"Welcome back, bio fans! The campus job fair is on September 22 if anyone wants to go. Please read the syllabus carefully. Office hours start Tuesday at 4 pm, so come say hi.",read the syllabus carefully,,None,minor_issue,no,'read the syllabus carefully' vague required action; deadline null,"Claude (Claude Code), not a human annotator"
