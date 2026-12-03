@@ -5,7 +5,6 @@ Log every actual use. Do not add entries that did not happen.
 | Date | Provider / model | Purpose | Prompt / template | Files affected | Human verification | Limitations |
 |---|---|---|---|---|---|---|
 | 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Wrote Stage 1 data pipeline code, docs templates | Stage 1 task prompt from the team plan | `src/data/*`, `scripts/data/*`, `tests/data/*`, `docs/*`, `configs/data.yaml` | TODO: Evelyn reviews and runs tests | Code written by the LLM, then executed and unit-tested (9 tests pass) |
-
 | 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Parsed the user-provided printed Canvas announcement PDFs and inspected snippets/frequency lists to check anonymization | n/a | `data/raw`, `data/interim` (local only, git-ignored) | Evelyn must still review the privacy report | **Authentic announcement text was visible to Claude Code during parsing/inspection** (not sent to any other service) |
 | 2026-12-03 | Claude Sonnet 5.5 via Claude Code subagents (no API key available) | Synthetic announcement + annotation generation (manual-import fallback) | `src/data/generate.py: PROMPT` (version v2), rendered per batch into `data/interim/manual_prompts/` | `data/interim/synthetic_*.jsonl`, `data/processed/train.jsonl`, `validation.jsonl` | Programmatic offset resolution and validators; 80-record stratified audit by Claude (not a human) | LLM-produced labels; same model family generated and audited them; no real announcements were used as prompt examples or seeds |
 
