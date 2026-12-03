@@ -68,6 +68,8 @@ Annotation rules:
 - Tasks with no deadline: deadline_text = null, deadline_normalized = null.
 - Announcements with no required task: "tasks": [].
 - task_text and deadline_text must each occur verbatim in "text".
+- deadline_text must NOT include a leading preposition: write "Friday", not "by Friday"; "5:00 pm", not "by 5:00 pm"; "October 17", not "on October 17".
+- Each task_text and deadline_text must lie inside a single sentence.
 
 Output JSON: {{"items": [{{"text": "...", "tasks": [{{"task_text": "...", "deadline_text": "..." or null, "deadline_normalized": "..." or null}}]}}]}}
 Exactly {n} items, in the order of the posting times."""
@@ -151,6 +153,26 @@ def generate(cfg: dict, batches: list[dict], raw_path: Path, fail_path: Path):
                         f.write(json.dumps({"batch_id": b["batch_id"], "error": repr(e)}) + "\n")
 
 
+import re as _re
+_LEAD_PREP = _re.compile(r"^(?:no later than|due by|due|by|before|on|until|till|at)\s+", _re.I)
+
+
+def strip_deadline_prefix(tasks: list[dict]) -> int:
+    """Convention: DEADLINE spans exclude leading prepositions. Returns number of corrected spans."""
+    n = 0
+    for t in tasks:
+        d = t.get("deadline_text")
+        if d:
+            new = d
+            for _ in range(2):
+                m = _LEAD_PREP.match(new)
+                if m and len(new) > m.end():
+                    new = new[m.end():]
+            if new != d:
+                t["deadline_text"] = new; n += 1
+    return n
+
+
 def _extract_json(t: str) -> str:
     t = t.strip()
     if t.startswith("```"):
@@ -176,6 +198,7 @@ def process(raw_path: Path):
             aid = f"syn_{row['batch_id']}_{i}"
             try:
                 text = it["text"].strip()
+                corrected += strip_deadline_prefix(it.get("tasks", []))
                 rec, warns = build_record(aid, "synthetic", row["group_id"], row["posted_at"][i], row["timezone"],
                                           text, it.get("tasks", []))
                 errs = validate_record(rec) + _date_checks(rec, it.get("tasks", []), row["posted_at"][i]) + warns
@@ -190,9 +213,47 @@ def process(raw_path: Path):
     return accepted, rejected, stats
 
 
-def _date_checks(rec, tasks, posted_at) -> list[str]:
-    """Cheap programmatic consistency checks for relative dates."""
+_WD = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+_MON = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
+
+
+def _consistency(d: str, n: str, posted_at: str) -> list[str]:
+    """Check weekday / month-day / 'in N days' mentions against the normalized date."""
     errs = []
+    try:
+        nd = datetime.fromisoformat(n[:10]).date()
+        pd_ = datetime.fromisoformat(posted_at[:10]).date()
+    except ValueError:
+        return ["bad_normalized_format"]
+    dl = d.lower()
+    wd = [w for w in _WD if w in dl]
+    if wd and nd.weekday() != _WD.index(wd[0]):
+        errs.append(f"weekday_mismatch:{d}->{n}")
+    for m in _MON:
+        if _re.search(r"\b" + m[:3] + r"[a-z]*\.?\s+(\d{1,2})", dl):
+            day = int(_re.search(r"\b" + m[:3] + r"[a-z]*\.?\s+(\d{1,2})", dl).group(1))
+            if nd.month != _MON.index(m) + 1 or nd.day != day:
+                errs.append(f"monthday_mismatch:{d}->{n}")
+            break
+    m = _re.search(r"in (\d+|one|two|three|four|five|six|seven) days?", dl)
+    if m:
+        k = int(m.group(1)) if m.group(1).isdigit() else _NUM[m.group(1)]
+        if (nd - pd_).days != k:
+            errs.append(f"in_n_days_mismatch:{d}->{n}")
+    if not wd and not m and "tomorrow" not in dl and "today" not in dl and "tonight" not in dl and nd < pd_:
+        pass  # explicit dates earlier than posting are allowed only if clearly stated; flagged below for review
+    if wd and not _re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", dl) and not 0 <= (nd - pd_).days <= 14:
+        errs.append(f"weekday_out_of_range:{d}->{n}")
+    return errs
+
+
+def _date_checks(rec, tasks, posted_at) -> list[str]:
+    """Programmatic consistency checks for relative and explicit dates."""
+    errs = []
+    for t in tasks:
+        if t.get("deadline_text") and t.get("deadline_normalized"):
+            errs += _consistency(t["deadline_text"], t["deadline_normalized"], posted_at)
     day = posted_at[:10]
     tomorrow = (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat()
     for t in tasks:
