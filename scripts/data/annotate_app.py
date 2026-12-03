@@ -1,0 +1,101 @@
+"""Local Streamlit annotation tool for authentic announcements.
+
+  streamlit run scripts/data/annotate_app.py
+
+Reads data/interim/real_clean.jsonl. Progress is saved to data/interim/real_annotations.jsonl
+(or real_reannotations.jsonl in blind re-annotation mode). Every label requires a human click
+on "Confirm & save"; suggestions are only pre-fills.
+"""
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+import streamlit as st  # noqa: E402
+
+from src.data.records import SpanError, build_record, read_jsonl, split_sentences  # noqa: E402
+from src.data.validate import validate_record  # noqa: E402
+
+INTERIM = ROOT / "data/interim"
+SUGGEST = re.compile(r"\b(please|must|submit|complete|turn in|upload|read|sign up|register|bring|finish|due|should)\b", re.I)
+
+st.set_page_config(page_title="Announcement annotator", layout="wide")
+mode = st.sidebar.radio("Pass", ["primary", "blind re-annotation (10% subset)"])
+src = read_jsonl(INTERIM / "real_clean.jsonl")
+if mode.startswith("blind"):
+    ids = sorted(r["announcement_id"] for r in src)
+    keep = set(random.Random(42).sample(ids, max(1, len(ids) // 10)))
+    src = [r for r in src if r["announcement_id"] in keep]
+    store = INTERIM / "real_reannotations.jsonl"
+else:
+    store = INTERIM / "real_annotations.jsonl"
+
+
+def load_store() -> dict:
+    return {r["announcement_id"]: r for r in read_jsonl(store)} if store.exists() else {}
+
+
+def save(rec):
+    d = load_store(); d[rec["announcement_id"]] = rec
+    store.write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in d.values()) + "\n", encoding="utf-8")
+
+
+done = load_store()
+st.sidebar.write(f"Confirmed: {len(done)} / {len(src)}")
+only_todo = st.sidebar.checkbox("Only unannotated", True)
+view = [r for r in src if not (only_todo and r["announcement_id"] in done)]
+if not view:
+    st.success("All announcements annotated in this pass."); st.stop()
+idx = st.sidebar.number_input("Item", 1, len(view), 1) - 1
+rec_in = view[idx]
+aid = rec_in["announcement_id"]
+st.subheader(f"{aid}  (group {rec_in['group_id']})")
+st.text_area("Text (read-only)", rec_in["text"], height=220, disabled=True, key=f"t_{aid}")
+
+sents = split_sentences(rec_in["text"])
+st.markdown("**Sentences — tick the ones that are actionable (a concrete required student action)**")
+act = {}
+for s in sents:
+    act[s["sentence_id"]] = st.checkbox(f"[{s['sentence_id']}] {s['text']}", value=bool(SUGGEST.search(s["text"])) and mode == "primary", key=f"a_{aid}_{s['sentence_id']}")
+
+n = st.number_input("Number of required tasks", 0, 10, sum(act.values()), key=f"n_{aid}")
+tasks = []
+for i in range(int(n)):
+    c = st.columns([3, 1, 3, 1, 2, 1, 1])
+    tt = c[0].text_input(f"Task {i + 1} span (exact text)", key=f"tt_{aid}_{i}")
+    to = c[1].number_input("occ", 0, 9, 0, key=f"to_{aid}_{i}")
+    dt = c[2].text_input("Deadline span (exact, blank = none)", key=f"dt_{aid}_{i}")
+    do = c[3].number_input("occ ", 0, 9, 0, key=f"do_{aid}_{i}")
+    nm = c[4].text_input("Normalized (YYYY-MM-DD / ISO)", key=f"nm_{aid}_{i}")
+    c[5].write("ambiguous?"); amb = c[5].checkbox("", key=f"amb_{aid}_{i}")
+    if tt:
+        tasks.append({"task_text": tt, "task_occurrence": int(to), "deadline_text": dt or None,
+                      "deadline_occurrence": int(do) if dt else None,
+                      "deadline_normalized": None if (amb or not nm or not dt) else nm})
+
+if st.button("Preview / validate"):
+    try:
+        rec, w = build_record(aid, "real", rec_in["group_id"], rec_in["posted_at"], rec_in["timezone"], rec_in["text"], tasks)
+        errs = validate_record(rec)
+        st.json({"warnings": w, "errors": errs, "entities": rec["entities"], "task_records": rec["task_records"]})
+    except SpanError as e:
+        st.error(str(e))
+
+if st.button("Confirm & save", type="primary"):
+    try:
+        rec, w = build_record(aid, "real", rec_in["group_id"], rec_in["posted_at"], rec_in["timezone"], rec_in["text"], tasks)
+        # honour manual actionable ticks (a sentence can be actionable without a task span only if ticked)
+        for s in rec["sentences"]:
+            s["actionable"] = 1 if (act.get(s["sentence_id"]) or s["actionable"]) else 0
+        errs = validate_record(rec)
+        if errs:
+            st.error(errs)
+        else:
+            rec["_confirmed_by_human"] = True
+            save(rec); st.success("Saved. Pick the next item."); st.rerun()
+    except SpanError as e:
+        st.error(str(e))

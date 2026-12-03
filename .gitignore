@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.key
+*.token
+canvas_token*
+
+# Local environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Restricted / real data (never commit)
+data/raw/
+data/interim/
+data/sealed/
+data/processed/test_gold.jsonl
+data/processed/test_inputs.jsonl
+results/data_sealed/
+
+# Large artifacts
+models/**/*.pt
+models/**/*.bin
+models/**/*.ckpt
+*.zip
