@@ -1,0 +1,2 @@
+# Root requirements (Python 3.11). Stage-specific files are added by each member.
+-r requirements-data.txt

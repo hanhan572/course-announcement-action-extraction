@@ -1,0 +1,46 @@
+schema_version: "1.0"
+dataset_version: "0.1.0"
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  sealed_dir: data/sealed
+
+canvas:
+  # Course IDs to include; empty list = all active enrollments the token can read
+  course_ids: []
+  start_date: "2025-01-01"
+  end_date: "2026-12-31"
+  per_page: 50
+  timeout_s: 30
+  max_retries: 5
+  target_count: 300
+
+cleaning:
+  url_policy: all            # replace every URL with [PRIVATE_URL]
+  student_id_regex: '\b\d{7,10}\b'
+  names_file: data/raw/names_to_redact.txt   # one name per line (instructors, TAs); local only
+  near_dup_threshold: 0.8
+  shingle_size: 3
+
+synthetic:
+  provider_env: LLM_PROVIDER
+  model_env: LLM_MODEL
+  prompt_version: "v1"
+  target_accepted: 3000
+  items_per_call: 5
+  temperature: 1.0
+  max_tokens: 4000
+  max_retries: 4
+  pilot_calls: 6
+  timezones: ["America/New_York", "America/Chicago", "America/Los_Angeles"]
+  posted_start: "2025-09-01"
+  posted_end: "2026-12-01"
+  # optional USD per 1M tokens for cost reporting
+  price_per_mtok: {input: 0.0, output: 0.0}
+
+split:
+  val_fraction: 0.2
+  seed: 42
