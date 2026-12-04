@@ -28,7 +28,7 @@
     },
     "test_gold.jsonl": {
       "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/test_gold.jsonl",
-      "sha256": "b4c6175f2d18d8aa2ec3170ccc3817b8c35cd4fe55090be8e6d13e188c6e937a"
+      "sha256": "57d5aba3ce899eb9d1149cc4f945a150ab3e2050f07e2cab4d67135a46296ab3"
     }
   },
   "validation_results": {

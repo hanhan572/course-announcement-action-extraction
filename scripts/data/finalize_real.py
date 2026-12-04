@@ -34,6 +34,8 @@ print(f"exported {n} human-confirmed authentic records")
 
 re_path = interim / "real_reannotations.jsonl"
 if re_path.exists():
-    res = compare({r["announcement_id"]: r for r in ann}, {r["announcement_id"]: r for r in read_jsonl(re_path)})
+    pre = interim / "real_annotations_preadjudication.jsonl"   # consistency is always measured BEFORE adjudication
+    first = read_jsonl(pre) if pre.exists() else ann
+    res = compare({r["announcement_id"]: r for r in first}, {r["announcement_id"]: r for r in read_jsonl(re_path)})
     out = p("results/data_sealed/intra_annotator.json"); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2)); print(res)
