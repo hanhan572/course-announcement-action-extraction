@@ -52,6 +52,8 @@ PRE = {r["announcement_id"]: r for r in read_jsonl(PRE_PATH)} if PRE_PATH.exists
 done = load_store()
 st.sidebar.write(f"Confirmed: {len(done)} / {len(src)}")
 only_todo = st.sidebar.checkbox("Only unannotated", True)
+if not BLIND:
+    st.sidebar.caption("For adjudication: untick \"Only unannotated\" and pick the ADJUDICATION filter.")
 UNC_PATH = INTERIM / "real_llm_preannotation_uncertain.txt"
 UNC = set(UNC_PATH.read_text().split()) if UNC_PATH.exists() else set()
 
@@ -71,13 +73,16 @@ def _problem_ids() -> set:
     return bad
 
 
-flt = "All" if BLIND else st.sidebar.radio("Filter", ["All", "LLM uncertain", "Validation errors / warnings", "LLM found NO task", "LLM found tasks"])
+flt = "All" if BLIND else st.sidebar.radio("Filter", ["All", "LLM uncertain", "Validation errors / warnings", "LLM found NO task", "LLM found tasks", "ADJUDICATION: blind-pass disagreements"])
 if flt == "LLM uncertain":
     keep_ids = UNC
 elif flt == "Validation errors / warnings":
     keep_ids = _problem_ids()
 elif flt == "LLM found NO task":
     keep_ids = {k for k, v in PRE.items() if not v["tasks"]}
+elif flt.startswith("ADJUDICATION"):
+    _bd = INTERIM / "blind_disagreements.txt"
+    keep_ids = set(_bd.read_text().split()) if _bd.exists() else set()
 elif flt == "LLM found tasks":
     keep_ids = {k for k, v in PRE.items() if v["tasks"]}
 else:
@@ -91,6 +96,14 @@ rec_in = view[idx]
 aid = rec_in["announcement_id"]
 st.subheader(f"{aid}  (group {rec_in['group_id']})")
 st.text_area("Text (read-only)", rec_in["text"], height=220, disabled=True, key=f"t_{mk}_{aid}")
+
+if not BLIND and (INTERIM / "real_reannotations.jsonl").exists():
+    _bl = {r["announcement_id"]: r for r in read_jsonl(INTERIM / "real_reannotations.jsonl")}
+    if aid in _bl and flt.startswith("ADJUDICATION"):
+        _e = {e["entity_id"]: e["text"] for e in _bl[aid]["entities"]}
+        st.warning("Blind-pass labels for this announcement (your earlier independent annotation)")
+        st.json({"actionable_sentences": [s_["sentence_id"] for s_ in _bl[aid]["sentences"] if s_["actionable"]],
+                 "tasks": [{"task": _e[t["task_entity_id"]], "deadline": _e.get(t["deadline_entity_id"]), "normalized": t["deadline_normalized"]} for t in _bl[aid]["task_records"]]})
 
 sents = split_sentences(rec_in["text"])
 st.markdown("**Sentences — tick the ones that are actionable (a concrete required student action)**")
