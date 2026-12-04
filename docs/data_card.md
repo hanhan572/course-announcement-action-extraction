@@ -10,7 +10,7 @@
 ## Annotation
 - Guidelines: `annotation_guidelines.md`.
 - **Synthetic labels** are LLM-produced; 80 records were audited in a stratified sample (74 correct, 6 minor issues) by Claude, not by a human.
-- **Authentic labels** were pre-annotated by an LLM (Codex) and then reviewed by one human annotator (Evelyn Wang), record by record, in the local annotation tool (`_label_source = llm_preannotation_human_reviewed` for all 290). Pre-fill may anchor the annotator toward the LLM's labels (anchoring bias).
+- **Authentic labels** were pre-annotated by an LLM (Codex) and then reviewed by one human annotator (Evelyn Wang), record by record, in the local annotation tool (`_label_source`: 280 `llm_preannotation_human_reviewed`, 10 `llm_preannotation_human_adjudicated`). After the blind re-annotation, the 10 announcements on which the two passes disagreed were adjudicated by the same annotator against the guidelines (8 of them changed; test tasks 199 -> 194). The remaining 261 announcements were not re-checked against the blind pass. Pre-fill may anchor the annotator toward the LLM's labels (anchoring bias).
 - No independent second annotator. A blind re-annotation of 29 announcements gave low intra-annotator agreement (sentence kappa 0.34, span F1 0.16, task-record F1 0.08; details in `dataset_report.md`), so authentic labels are noisy.
 
 ## Privacy
