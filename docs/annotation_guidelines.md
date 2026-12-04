@@ -33,4 +33,4 @@ Written before final annotation. Applies to synthetic (prompted + audited) and a
 
 ## Process
 
-Authentic data: LLM pre-annotation (Codex, `docs/prompts/codex_preannotation.md`) followed by record-by-record review by a single human annotator (Evelyn). Blind re-annotation of a random ~10% subset was planned to estimate **intra-annotator** consistency (not inter-annotator agreement) but was not completed. Lack of a second annotator and possible anchoring on the pre-fill are documented limitations.
+Authentic data: LLM pre-annotation (Codex, `docs/prompts/codex_preannotation.md`) followed by record-by-record review by a single human annotator (Evelyn). Blind re-annotation of a random ~10% subset was planned to estimate **intra-annotator** consistency (not inter-annotator agreement) and was completed (see `dataset_report.md`); agreement was low. Lack of a second annotator and possible anchoring on the pre-fill are documented limitations.
