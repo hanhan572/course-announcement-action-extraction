@@ -60,12 +60,12 @@ def build_release(cfg: dict, synthetic: list[dict], real: list[dict], processed:
         "group_counts": {k: len({r["group_id"] for r in v}) for k, v in splits.items()},
         "file_hashes": files, "validation_results": validation,
         "data_access_restrictions": {
-            "train/validation": "synthetic; shareable inside the private repo",
-            "test_inputs": "authentic Canvas text (anonymized); restricted, not committed by default",
-            "test_gold": "authentic labels; sealed until Royce and Jacey freeze models; not committed",
+            "train/validation": "synthetic; published in this repo",
+            "test_inputs": "authentic Canvas text (heuristically anonymized); published in this repo (data/processed/test_inputs.jsonl) by the owner's decision",
+            "test_gold": "authentic labels; kept OFF main in branch sealed/test-gold; to be opened by Jacey only after both model families are frozen (procedural isolation)",
         },
-        "locating_datasets": "Synthetic files are in data/processed/. Real test files are shared through the "
-                             "course-approved private channel described in docs/handoff_evelyn.md.",
+        "locating_datasets": "train/validation/test_inputs are in data/processed/ on main. test_gold.jsonl is only in the "
+                             "git branch sealed/test-gold (see docs/handoff_evelyn.md).",
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

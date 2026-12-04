@@ -19,7 +19,6 @@ data/raw/
 data/interim/
 data/sealed/
 data/processed/test_gold.jsonl
-data/processed/test_inputs.jsonl
 results/data_sealed/
 
 # Large artifacts
