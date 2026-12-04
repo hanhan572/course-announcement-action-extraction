@@ -111,7 +111,10 @@ view = [r for r in src if not (only_todo and r["announcement_id"] in done) and (
 st.sidebar.write(f"In this view: {len(view)}")
 if not view:
     st.success("All announcements annotated in this pass."); st.stop()
-idx = st.sidebar.number_input("Item", 1, len(view), 1) - 1
+if "_next_item" in st.session_state:          # set by "Confirm & save" to jump to the next announcement
+    st.session_state["item"] = st.session_state.pop("_next_item")
+st.session_state["item"] = max(1, min(int(st.session_state.get("item", 1)), len(view)))
+idx = st.sidebar.number_input("Item", 1, len(view), key="item") - 1
 rec_in = view[idx]
 aid = rec_in["announcement_id"]
 st.subheader(f"{aid}  (group {rec_in['group_id']})")
@@ -179,6 +182,8 @@ if st.button("Confirm & save", type="primary"):
         else:
             rec["_confirmed_by_human"] = True
             rec["_label_source"] = ("llm_preannotation_human_adjudicated" if saved else "llm_preannotation_human_reviewed") if (aid in PRE and not BLIND) else "human"
+            if not only_todo:
+                st.session_state["_next_item"] = idx + 2   # view does not shrink when "Only unannotated" is off
             save(rec); st.toast(f"Saved {aid}: {len(rec['task_records'])} task(s)", icon="✅"); st.rerun()
     except SpanError as e:
         st.error(str(e))
