@@ -25,8 +25,11 @@ SUGGEST = re.compile(r"\b(please|must|submit|complete|turn in|upload|read|sign u
 
 st.set_page_config(page_title="Announcement annotator", layout="wide")
 mode = st.sidebar.radio("Pass", ["primary", "blind re-annotation (10% subset)"])
+BLIND = mode.startswith("blind")
+mk = "b" if BLIND else "p"   # widget keys differ per mode so primary pre-fills can never leak into blind mode
 src = read_jsonl(INTERIM / "real_clean.jsonl")
-if mode.startswith("blind"):
+if BLIND:
+    st.sidebar.warning("BLIND mode: no pre-filled labels. Annotate from the text alone; do not look at your earlier labels.")
     ids = sorted(r["announcement_id"] for r in src)
     keep = set(random.Random(42).sample(ids, max(1, len(ids) // 10)))
     src = [r for r in src if r["announcement_id"] in keep]
@@ -68,7 +71,7 @@ def _problem_ids() -> set:
     return bad
 
 
-flt = st.sidebar.radio("Filter", ["All", "LLM uncertain", "Validation errors / warnings", "LLM found NO task", "LLM found tasks"])
+flt = "All" if BLIND else st.sidebar.radio("Filter", ["All", "LLM uncertain", "Validation errors / warnings", "LLM found NO task", "LLM found tasks"])
 if flt == "LLM uncertain":
     keep_ids = UNC
 elif flt == "Validation errors / warnings":
@@ -87,28 +90,28 @@ idx = st.sidebar.number_input("Item", 1, len(view), 1) - 1
 rec_in = view[idx]
 aid = rec_in["announcement_id"]
 st.subheader(f"{aid}  (group {rec_in['group_id']})")
-st.text_area("Text (read-only)", rec_in["text"], height=220, disabled=True, key=f"t_{aid}")
+st.text_area("Text (read-only)", rec_in["text"], height=220, disabled=True, key=f"t_{mk}_{aid}")
 
 sents = split_sentences(rec_in["text"])
 st.markdown("**Sentences — tick the ones that are actionable (a concrete required student action)**")
 act = {}
 for s in sents:
-    act[s["sentence_id"]] = st.checkbox(f"[{s['sentence_id']}] {s['text']}", value=(any(t["task_text"] in s["text"] for t in PRE[aid]["tasks"]) if aid in PRE and mode == "primary" else bool(SUGGEST.search(s["text"])) and mode == "primary"), key=f"a_{aid}_{s['sentence_id']}")
+    act[s["sentence_id"]] = st.checkbox(f"[{s['sentence_id']}] {s['text']}", value=(any(t["task_text"] in s["text"] for t in PRE[aid]["tasks"]) if aid in PRE and mode == "primary" else bool(SUGGEST.search(s["text"])) and mode == "primary"), key=f"a_{mk}_{aid}_{s['sentence_id']}")
 
 pre_tasks = PRE[aid]["tasks"] if (aid in PRE and mode == "primary") else []
 if pre_tasks:
     st.info("Fields are pre-filled by an LLM. Check every span against the text, fix errors, then Confirm & save.")
-n = st.number_input("Number of required tasks", 0, 10, len(pre_tasks) if pre_tasks else sum(act.values()), key=f"n_{aid}")
+n = st.number_input("Number of required tasks", 0, 10, len(pre_tasks) if pre_tasks else sum(act.values()), key=f"n_{mk}_{aid}")
 tasks = []
 for i in range(int(n)):
     c = st.columns([3, 1, 3, 1, 2, 1, 1])
     pt = pre_tasks[i] if i < len(pre_tasks) else {}
-    tt = c[0].text_input(f"Task {i + 1} span (exact text)", value=pt.get("task_text") or "", key=f"tt_{aid}_{i}")
-    to = c[1].number_input("occ", 0, 9, 0, key=f"to_{aid}_{i}")
-    dt = c[2].text_input("Deadline span (exact, blank = none)", value=pt.get("deadline_text") or "", key=f"dt_{aid}_{i}")
-    do = c[3].number_input("occ ", 0, 9, 0, key=f"do_{aid}_{i}")
-    nm = c[4].text_input("Normalized (YYYY-MM-DD / ISO)", value=pt.get("deadline_normalized") or "", key=f"nm_{aid}_{i}")
-    c[5].write("ambiguous?"); amb = c[5].checkbox("", key=f"amb_{aid}_{i}")
+    tt = c[0].text_input(f"Task {i + 1} span (exact text)", value=pt.get("task_text") or "", key=f"tt_{mk}_{aid}_{i}")
+    to = c[1].number_input("occ", 0, 9, 0, key=f"to_{mk}_{aid}_{i}")
+    dt = c[2].text_input("Deadline span (exact, blank = none)", value=pt.get("deadline_text") or "", key=f"dt_{mk}_{aid}_{i}")
+    do = c[3].number_input("occ ", 0, 9, 0, key=f"do_{mk}_{aid}_{i}")
+    nm = c[4].text_input("Normalized (YYYY-MM-DD / ISO)", value=pt.get("deadline_normalized") or "", key=f"nm_{mk}_{aid}_{i}")
+    c[5].write("ambiguous?"); amb = c[5].checkbox("", key=f"amb_{mk}_{aid}_{i}")
     if tt:
         tasks.append({"task_text": tt, "task_occurrence": int(to), "deadline_text": dt or None,
                       "deadline_occurrence": int(do) if dt else None,
