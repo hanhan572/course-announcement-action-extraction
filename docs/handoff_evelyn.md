@@ -3,8 +3,8 @@
 - **Repository:** https://github.com/hanhan572/course-announcement-action-extraction
 - **Branch / commit:** `main`, tag `stage1-data-final` (`git log -1 stage1-data-final`). Note: only `test_gold.jsonl` changed after the earlier tag `stage1-data-complete` (10 adjudicated announcements); train, validation and test_inputs are identical
 - **Counts (`docs/data_release_manifest.json`):** train 870, validation 218 (synthetic); test 290 (authentic); groups 176 / 44 / 282
-- **Paths:** `data/processed/train.jsonl`, `data/processed/validation.jsonl` are in the repo.
-- **Restricted data:** the authentic `test_inputs.jsonl` (label-free) and `test_gold.jsonl` are NOT in the repo (git-ignored). Evelyn shares `test_inputs.jsonl` with Royce through a private course-approved channel (the link is sent directly to Royce and is deliberately not stored in this public repo) and `test_gold.jsonl` only with Jacey after the models are frozen. Check integrity with the SHA-256 values in the manifest.
+- **Paths (all on `main`):** `data/processed/train.jsonl`, `validation.jsonl`, and the label-free authentic `test_inputs.jsonl`.
+- **Test gold:** `test_gold.jsonl` is NOT on `main`. It is in the branch `sealed/test-gold` (file `data/processed/test_gold.jsonl`; SHA-256 in the manifest). Only Jacey opens it, and only after both model families are frozen. Royce: do not check out that branch.
 - **Install:** `python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
 - **Validate:** `python scripts/data/validate_all.py && pytest tests/data` (skips files that are not present locally)
 - **Reproduce synthetic data:** `python scripts/data/synthetic.py process` needs raw responses; regenerating needs an LLM key or the manual-import flow (see `README.md`). The released files are the reference; do not regenerate them.

@@ -14,7 +14,7 @@
 - No independent second annotator. A blind re-annotation of 29 announcements gave low intra-annotator agreement (sentence kappa 0.34, span F1 0.16, task-record F1 0.08; details in `dataset_report.md`), so authentic labels are noisy.
 
 ## Privacy
-Heuristic redaction with `[PERSON]`, `[EMAIL]`, `[PRIVATE_URL]`, `[STUDENT_ID]` using instructor/TA names from syllabi plus pattern rules. Student names that are common words may be missed. Raw data stays local and git-ignored. Authentic text was visible to Claude Code (parsing/inspection) and to Codex (pre-annotation); see `llm_usage/evelyn.md`.
+Heuristic redaction with `[PERSON]`, `[EMAIL]`, `[PRIVATE_URL]`, `[STUDENT_ID]` using instructor/TA names from syllabi plus pattern rules. Student names that are common words may be missed. Raw data stays local and git-ignored. The anonymized authentic test inputs (`test_inputs.jsonl`) are published in this public repository by the project owner's decision; the authentic labels are kept in a separate branch (`sealed/test-gold`). Authentic text was visible to Claude Code (parsing/inspection) and to Codex (pre-annotation); see `llm_usage/evelyn.md`.
 
 ## Deduplication and splits
 Exact + near-duplicate grouping (3-gram Jaccard >= 0.8). Synthetic split 80/20 by scenario group, seed 42. All authentic data is test only. 0 cross-split group leakage, 0 synthetic-vs-real near duplicates.

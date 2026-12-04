@@ -36,4 +36,4 @@ python scripts/data/run_eda.py synthetic
 python scripts/data/validate_all.py && pytest tests/data
 ```
 
-Real Canvas data is restricted: `data/raw`, `data/interim`, `data/sealed`, and the real test files are git-ignored.
+Raw/intermediate Canvas data (`data/raw`, `data/interim`, `data/sealed`) is git-ignored. The anonymized authentic `data/processed/test_inputs.jsonl` is in the repo; `test_gold.jsonl` lives only in branch `sealed/test-gold` until models are frozen.
