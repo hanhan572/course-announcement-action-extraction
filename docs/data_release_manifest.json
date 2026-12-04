@@ -5,13 +5,13 @@
   "counts": {
     "train": 870,
     "validation": 218,
-    "test_inputs": 0,
-    "test_gold": 0
+    "test_inputs": 290,
+    "test_gold": 290
   },
   "group_counts": {
     "train": 176,
     "validation": 44,
-    "test": 0
+    "test": 282
   },
   "file_hashes": {
     "train.jsonl": {
@@ -24,11 +24,11 @@
     },
     "test_inputs.jsonl": {
       "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/test_inputs.jsonl",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "1b9ae28c055e39cdfb615899d934e996e44b1994634a2d5ad3bd9a87595fb0c9"
     },
     "test_gold.jsonl": {
       "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/test_gold.jsonl",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "b4c6175f2d18d8aa2ec3170ccc3817b8c35cd4fe55090be8e6d13e188c6e937a"
     }
   },
   "validation_results": {
