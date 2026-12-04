@@ -49,7 +49,38 @@ PRE = {r["announcement_id"]: r for r in read_jsonl(PRE_PATH)} if PRE_PATH.exists
 done = load_store()
 st.sidebar.write(f"Confirmed: {len(done)} / {len(src)}")
 only_todo = st.sidebar.checkbox("Only unannotated", True)
-view = [r for r in src if not (only_todo and r["announcement_id"] in done)]
+UNC_PATH = INTERIM / "real_llm_preannotation_uncertain.txt"
+UNC = set(UNC_PATH.read_text().split()) if UNC_PATH.exists() else set()
+
+
+def _problem_ids() -> set:
+    bad = set()
+    for aid_, pr in PRE.items():
+        r_ = next((x for x in src if x["announcement_id"] == aid_), None)
+        if r_ is None:
+            continue
+        try:
+            rec_, w_ = build_record(aid_, "real", r_["group_id"], r_["posted_at"], r_["timezone"], r_["text"], pr["tasks"])
+            if validate_record(rec_) or w_:
+                bad.add(aid_)
+        except SpanError:
+            bad.add(aid_)
+    return bad
+
+
+flt = st.sidebar.radio("Filter", ["All", "LLM uncertain", "Validation errors / warnings", "LLM found NO task", "LLM found tasks"])
+if flt == "LLM uncertain":
+    keep_ids = UNC
+elif flt == "Validation errors / warnings":
+    keep_ids = _problem_ids()
+elif flt == "LLM found NO task":
+    keep_ids = {k for k, v in PRE.items() if not v["tasks"]}
+elif flt == "LLM found tasks":
+    keep_ids = {k for k, v in PRE.items() if v["tasks"]}
+else:
+    keep_ids = None
+view = [r for r in src if not (only_todo and r["announcement_id"] in done) and (keep_ids is None or r["announcement_id"] in keep_ids)]
+st.sidebar.write(f"In this view: {len(view)}")
 if not view:
     st.success("All announcements annotated in this pass."); st.stop()
 idx = st.sidebar.number_input("Item", 1, len(view), 1) - 1
