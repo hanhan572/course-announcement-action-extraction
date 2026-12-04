@@ -19,6 +19,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("cmd", choices=["generate", "process", "emit-prompts", "import-responses"])
 ap.add_argument("--batches", type=int)
 ap.add_argument("--dir")
+ap.add_argument("--model", default="manual-unknown", help="model that produced manual responses")
 a = ap.parse_args()
 cfg = load_cfg()
 s = cfg["synthetic"]
@@ -43,7 +44,7 @@ elif a.cmd == "import-responses":
         b = plan[f.stem]
         if b["batch_id"] in done:
             continue
-        row = {**b, "provider": "manual", "model": input(f"Model used for {f.name}? ") if False else "manual-unknown",
+        row = {**b, "provider": "manual-import", "model": a.model,
                "usage": None, "generated_at": datetime.fromtimestamp(f.stat().st_mtime).astimezone().isoformat(),
                "response_text": f.read_text(encoding="utf-8")}
         with open(raw, "a", encoding="utf-8") as fh:

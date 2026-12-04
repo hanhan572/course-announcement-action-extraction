@@ -13,7 +13,10 @@ from src.data.split import build_release
 cfg = load_cfg()
 interim = p(cfg["paths"]["interim_dir"])
 syn = read_jsonl(interim / "synthetic_accepted.jsonl")
-real = read_jsonl(interim / "real_gold_all.jsonl")
+gold = interim / "real_gold_all.jsonl"
+real = read_jsonl(gold) if gold.exists() else []
+if not real:
+    print("WARNING: no human-confirmed real annotations yet; writing PROVISIONAL release (empty test files).")
 m = build_release(cfg, syn, real, p(cfg["paths"]["processed_dir"]), p("docs/data_release_manifest.json"))
 
 # near-duplicate contamination between synthetic and real test
