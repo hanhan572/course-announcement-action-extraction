@@ -1,16 +1,15 @@
 # Handoff: Evelyn -> Royce (one-time)
 
-STATUS: TEMPLATE. Fill every TODO from real results before handing off.
-
-- Repository URL: TODO
-- Branch / commit: `main` @ TODO
-- Counts (from `data_release_manifest.json`): train TODO, validation TODO, test TODO
-- Paths: `data/processed/train.jsonl`, `validation.jsonl`; label-free `test_inputs.jsonl` via TODO channel
-- Restricted data access: TODO (course-approved private location). No credentials in this repo.
-- Install: `python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
-- Validate: `python scripts/data/validate_all.py && pytest tests/data`
-- Reproduce synthetic data: see `README.md` (needs your own LLM key; outputs already provided)
-- Test-label isolation: Royce uses train/validation + `test_inputs.jsonl` only; Jacey opens `test_gold.jsonl` only after freezing models. Procedural (honor-system) isolation unless TODO.
-- References: `docs/data_contract.md`, `docs/annotation_guidelines.md`, `docs/data_card.md`
-- Assumptions and limitations: TODO (see data card)
-- Finished deliverables: TODO
+- **Repository:** https://github.com/hanhan572/course-announcement-action-extraction
+- **Branch / commit:** `main`, tag `stage1-data-complete` (use `git log -1 stage1-data-complete`)
+- **Counts (`docs/data_release_manifest.json`):** train 870, validation 218 (synthetic); test 290 (authentic); groups 176 / 44 / 282
+- **Paths:** `data/processed/train.jsonl`, `data/processed/validation.jsonl` are in the repo.
+- **Restricted data:** the authentic `test_inputs.jsonl` (label-free) and `test_gold.jsonl` are NOT in the repo (git-ignored). Evelyn shares `test_inputs.jsonl` with Royce through a private course-approved channel (TODO link: Evelyn to fill) and `test_gold.jsonl` only with Jacey after the models are frozen. Check integrity with the SHA-256 values in the manifest.
+- **Install:** `python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
+- **Validate:** `python scripts/data/validate_all.py && pytest tests/data` (skips files that are not present locally)
+- **Reproduce synthetic data:** `python scripts/data/synthetic.py process` needs raw responses; regenerating needs an LLM key or the manual-import flow (see `README.md`). The released files are the reference; do not regenerate them.
+- **Test-label isolation:** procedural, not technical. Royce uses train/validation and `test_inputs.jsonl` only; Jacey opens `test_gold.jsonl` only after freezing both model families. Do not tune on the test set. Document this honestly as held-out evaluation by workflow, not a technically blind test.
+- **Data contract / policy:** `docs/data_contract.md`, `docs/annotation_guidelines.md`, `docs/data_card.md`
+- **Assumptions:** shared tokenizer regex and BIO labels in `src/data/records.py`; sentence boundaries are supplied; DEADLINE spans exclude leading prepositions ("Friday", not "by Friday"); weekday deadlines resolve to the next occurrence strictly after the posting date; timestamps use America/New_York.
+- **Known limitations:** see `docs/data_card.md` (LLM-generated train labels, small 290-record test set, LLM pre-annotated then human-reviewed test labels, no blind re-annotation, heuristic anonymization, expected domain shift).
+- **Finished deliverables:** repo, data contract, annotation guidelines, validated train/validation/test files, manifest with hashes, synthetic EDA (`results/data/`), data card, dataset report, contribution and LLM usage logs.
