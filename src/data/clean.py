@@ -12,6 +12,7 @@ from pathlib import Path
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>\")]+", re.I)
 GREETING_RE = re.compile(r"\b(Dear|Hi|Hello|Hey|Professor|Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)")
+INLINE_SIGNOFF_RE = re.compile(r"\b(Best(?: regards)?|Thanks|Thank you|Regards|Sincerely|Cheers|Best wishes)[,!.]?\s+(?:Prof(?:essor|\.)?\s+|Dr\.\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*$")
 SIGNOFF_RE = re.compile(r"(?im)^(best|thanks|thank you|regards|sincerely|cheers)[,!]?\s*\n+\s*([A-Z][\w.\- ]{1,40})\s*$")
 
 
@@ -63,6 +64,8 @@ def redact(text: str, names: list[str], student_id_regex: str = r"\b\d{7,10}\b")
     text, n = GREETING_RE.subn(lambda m: f"{m.group(1)} [PERSON]", text)
     counts["PERSON"] += n
     text, n = SIGNOFF_RE.subn(lambda m: f"{m.group(1)}\n[PERSON]", text)
+    counts["PERSON"] += n
+    text, n = INLINE_SIGNOFF_RE.subn(lambda m: f"{m.group(1)} [PERSON]", text)
     counts["PERSON"] += n
     return text, counts
 

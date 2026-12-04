@@ -1,0 +1,49 @@
+{
+  "dataset_version": "0.1.0",
+  "schema_version": "1.0",
+  "split_seed": 42,
+  "counts": {
+    "train": 870,
+    "validation": 218,
+    "test_inputs": 290,
+    "test_gold": 290
+  },
+  "group_counts": {
+    "train": 176,
+    "validation": 44,
+    "test": 282
+  },
+  "file_hashes": {
+    "train.jsonl": {
+      "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/train.jsonl",
+      "sha256": "fcd641008b86b83dc4481990004755fd0bc00f4d4118481e84ef956501bbdf99"
+    },
+    "validation.jsonl": {
+      "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/validation.jsonl",
+      "sha256": "0b10e6a23590a7c7845db847c697753125f26ab32583a2a3de318028ee0bf031"
+    },
+    "test_inputs.jsonl": {
+      "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/test_inputs.jsonl",
+      "sha256": "1b9ae28c055e39cdfb615899d934e996e44b1994634a2d5ad3bd9a87595fb0c9"
+    },
+    "test_gold.jsonl": {
+      "path": "/Users/wyhmac/course-announcement-action-extraction/data/processed/test_gold.jsonl",
+      "sha256": "b4c6175f2d18d8aa2ec3170ccc3817b8c35cd4fe55090be8e6d13e188c6e937a"
+    }
+  },
+  "validation_results": {
+    "record_errors": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "cross_split_group_leakage": [],
+    "synthetic_vs_real_near_duplicates": 0
+  },
+  "data_access_restrictions": {
+    "train/validation": "synthetic; shareable inside the private repo",
+    "test_inputs": "authentic Canvas text (anonymized); restricted, not committed by default",
+    "test_gold": "authentic labels; sealed until Royce and Jacey freeze models; not committed"
+  },
+  "locating_datasets": "Synthetic files are in data/processed/. Real test files are shared through the course-approved private channel described in docs/handoff_evelyn.md."
+}

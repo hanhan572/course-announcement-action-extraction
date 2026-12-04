@@ -29,7 +29,7 @@ gids = group_ids([x["text"] for x in rows], "real_group", c["near_dup_threshold"
 out = []
 for i, (x, g) in enumerate(zip(rows, gids)):
     out.append({"announcement_id": f"real_{i:06d}", "source": "real", "group_id": g,
-                "posted_at": x["posted_at"], "timezone": None, "text": x["text"], "_raw_id": x["raw_id"]})
+                "posted_at": x["posted_at"], "timezone": "America/New_York" if x["posted_at"] else None, "text": x["text"], "_raw_id": x["raw_id"]})
 write_jsonl(p(cfg["paths"]["interim_dir"]) / "real_clean.jsonl", out)
 with open(p(cfg["paths"]["interim_dir"]) / "privacy_review.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(report[0]) if report else ["raw_id"])

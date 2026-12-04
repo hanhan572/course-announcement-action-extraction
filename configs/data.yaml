@@ -28,8 +28,8 @@ cleaning:
 synthetic:
   provider_env: LLM_PROVIDER
   model_env: LLM_MODEL
-  prompt_version: "v1"
-  target_accepted: 3000
+  prompt_version: "v2"
+  target_accepted: 1000
   items_per_call: 5
   temperature: 1.0
   max_tokens: 4000

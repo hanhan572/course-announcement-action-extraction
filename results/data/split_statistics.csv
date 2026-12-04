@@ -1,0 +1,3 @@
+split,n_announcements,n_sentences,actionable_rate,mean_chars,mean_tasks,mean_deadlines,tasks_missing_deadline,explicit,relative,ambiguous,optional_mentions,negation_mentions
+train,870,3699,0.24871586915382535,214.32528735632184,1.174712643678161,0.9218390804597701,117,384,471,50,141,63
+validation,218,918,0.27995642701525053,203.59174311926606,1.224770642201835,1.0871559633027523,21,102,118,26,28,19
