@@ -44,6 +44,8 @@ def save(rec):
     store.write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in d.values()) + "\n", encoding="utf-8")
 
 
+PRE_PATH = INTERIM / "real_llm_preannotations.jsonl"
+PRE = {r["announcement_id"]: r for r in read_jsonl(PRE_PATH)} if PRE_PATH.exists() else {}
 done = load_store()
 st.sidebar.write(f"Confirmed: {len(done)} / {len(src)}")
 only_todo = st.sidebar.checkbox("Only unannotated", True)
@@ -60,17 +62,21 @@ sents = split_sentences(rec_in["text"])
 st.markdown("**Sentences — tick the ones that are actionable (a concrete required student action)**")
 act = {}
 for s in sents:
-    act[s["sentence_id"]] = st.checkbox(f"[{s['sentence_id']}] {s['text']}", value=bool(SUGGEST.search(s["text"])) and mode == "primary", key=f"a_{aid}_{s['sentence_id']}")
+    act[s["sentence_id"]] = st.checkbox(f"[{s['sentence_id']}] {s['text']}", value=(any(t["task_text"] in s["text"] for t in PRE[aid]["tasks"]) if aid in PRE and mode == "primary" else bool(SUGGEST.search(s["text"])) and mode == "primary"), key=f"a_{aid}_{s['sentence_id']}")
 
-n = st.number_input("Number of required tasks", 0, 10, sum(act.values()), key=f"n_{aid}")
+pre_tasks = PRE[aid]["tasks"] if (aid in PRE and mode == "primary") else []
+if pre_tasks:
+    st.info("Fields are pre-filled by an LLM. Check every span against the text, fix errors, then Confirm & save.")
+n = st.number_input("Number of required tasks", 0, 10, len(pre_tasks) if pre_tasks else sum(act.values()), key=f"n_{aid}")
 tasks = []
 for i in range(int(n)):
     c = st.columns([3, 1, 3, 1, 2, 1, 1])
-    tt = c[0].text_input(f"Task {i + 1} span (exact text)", key=f"tt_{aid}_{i}")
+    pt = pre_tasks[i] if i < len(pre_tasks) else {}
+    tt = c[0].text_input(f"Task {i + 1} span (exact text)", value=pt.get("task_text") or "", key=f"tt_{aid}_{i}")
     to = c[1].number_input("occ", 0, 9, 0, key=f"to_{aid}_{i}")
-    dt = c[2].text_input("Deadline span (exact, blank = none)", key=f"dt_{aid}_{i}")
+    dt = c[2].text_input("Deadline span (exact, blank = none)", value=pt.get("deadline_text") or "", key=f"dt_{aid}_{i}")
     do = c[3].number_input("occ ", 0, 9, 0, key=f"do_{aid}_{i}")
-    nm = c[4].text_input("Normalized (YYYY-MM-DD / ISO)", key=f"nm_{aid}_{i}")
+    nm = c[4].text_input("Normalized (YYYY-MM-DD / ISO)", value=pt.get("deadline_normalized") or "", key=f"nm_{aid}_{i}")
     c[5].write("ambiguous?"); amb = c[5].checkbox("", key=f"amb_{aid}_{i}")
     if tt:
         tasks.append({"task_text": tt, "task_occurrence": int(to), "deadline_text": dt or None,
@@ -96,6 +102,7 @@ if st.button("Confirm & save", type="primary"):
             st.error(errs)
         else:
             rec["_confirmed_by_human"] = True
+            rec["_label_source"] = "llm_preannotation_human_reviewed" if (aid in PRE and mode == "primary") else "human"
             save(rec); st.success("Saved. Pick the next item."); st.rerun()
     except SpanError as e:
         st.error(str(e))
