@@ -1,0 +1,54 @@
+random_seed: 42
+
+keyword_rules:
+  verbs: >-
+    submit complete upload finish email sign read post send
+    write bring register fill return take review pick install
+    push purchase revise finalize book photograph choose schedule prepare annotate
+    watch record join resubmit confirm download wear answer meet train redo introduce
+    reserve select print drop log scan work share collect wash tell draft
+    attend tune plot rate buy mount make check rerun respond measure file reply label
+    sketch pay cite contact add obtain update attach
+    access acknowledge arrange attempt create discuss edit enroll enter export follow
+    include list mark open reach save start study visit verify apply rewrite re-measure deliver contribute coordinate
+  phrases:
+    - turn in
+    - sign up
+    - hand in
+    - fill out
+    - pick up
+    - drop off
+    - print out
+    - set up
+    - log in
+    - come prepared
+  imperative_prefix: |-
+    (?:please\s+|kindly\s+|do\s+|go ahead and\s+|then\s+|required\s*:\s*|
+    (?:first|second|next|finally|next up|also|before then|friendly reminder|reminder)\s*[:,]\s*)*
+  obligation_cue: |-
+    \b(?:must|should|(?:need|needs|have|has|had|ought) to|(?:are|is|be) (?:required|expected) to|
+    remember to|don't forget to|make sure(?: that)?(?: to)?|time to|please|kindly|
+    (?:I|we) (?:need|want) (?:you|everyone|each student) to|
+    (?:ask|asks|asked) (?:you|everyone|every student|each student) to|
+    i(?:'d| would) (?:like|love) (?:for )?(?:you|each of you|everyone) to|could you|
+    plan to|(?:homework|assignment|task|must-do) is to|(?:need|is) (?:is )?for you to)\s+(?:still\s+)?
+  non_requirement: |-
+    \b(?:not (?:required|mandatory|necessary|expected|need(?:ed)?|have to)|no need|no one|nobody|not due|
+    need not|don't (?!forget)|do not|does not(?: need)?|must not|should not|cannot|
+    can't|(?:you|students|everyone) (?:may|can|could)|may (?:also|optionally)|
+    optional|optionally|at your discretion|feel free|welcome to|extra[- ]credit|
+    recommended|suggested|encouraged|(?:canceled|cancelled)|if (?:you (?:want|wish|like|prefer|are interested|
+    need (?:help|support))|desired|interested)|for (?:practice|self-study) only)\b
+  task_object: |-
+    \b(?:assignment|quiz|homework|worksheet|lab(?: report| notebook)?|problem set|
+    proposal|reflection|paper|essay|draft|presentation|project|response|survey|
+    portfolio|report|exercise|chapter|submission|application|exam|checklist|slides|journal|acknowledg(?:e)?ment|
+    notebook|memo|case study|model card|brief|appointment|script)\b
+
+tfidf_logreg:
+  c: [0.5, 2.0, 8.0, 32.0]
+  ngram_ranges: [[1, 1], [1, 2]]
+  min_df: [1, 2]
+  class_weight: [null, balanced]
+  thresholds: [0.25, 0.35, 0.45, 0.50, 0.55, 0.65, 0.75]
+  selection_metric: validation_action_f1
