@@ -3,6 +3,7 @@
 ## Starting point
 
 - [Course Announcement Action Extraction](https://github.com/hanhan572/course-announcement-action-extraction), Stage 2 branch **feature/classical-nlp**, integration base **main**.
+- [Stage 2 pull request and merge commit record](https://github.com/hanhan572/course-announcement-action-extraction/pull/1).
 - [Immutable pre-inference freeze commit](https://github.com/hanhan572/course-announcement-action-extraction/commit/a343e1081fa170a11a803d54c18b21ccb3da2bf8).
 - Dataset v0.1.0, schema 1.0, tag **stage1-data-final**. Use the released 870 train, 218 validation and 290 authentic inputs. See the [release manifest](data_release_manifest.json) and [data contract](data_contract.md).
 - [Baseline freeze](model_freeze_baselines.json), [trained TF-IDF pipeline](../models/baselines/tfidf_logreg.joblib), and [config](../configs/baselines.yaml). The learned classifier's frozen threshold is 0.65. The predictions below are the comparison artifacts.
