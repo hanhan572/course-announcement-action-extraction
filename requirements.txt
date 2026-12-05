@@ -1,2 +1,4 @@
-# Root requirements (Python 3.11). Stage-specific files are added by each member.
+# Root requirements (Python 3.11): everything needed to run all three stages, the evaluation and the demo.
 -r requirements-data.txt
+-r requirements-baselines.txt
+-r requirements-neural.txt

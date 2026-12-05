@@ -1,0 +1,13 @@
+comparison,metric,point_difference,ci95_low,ci95_high,share_of_resamples_bilstm_better,ci_excludes_zero
+bilstm - keyword_rule,action_f1,-0.0344,-0.1119,0.047,0.194,False
+bilstm - keyword_rule,task_span_f1,-0.1275,-0.1898,-0.061,0.0,True
+bilstm - keyword_rule,deadline_span_f1,-0.1534,-0.2562,-0.0408,0.003,True
+bilstm - keyword_rule,overall_span_f1,-0.1357,-0.1943,-0.0719,0.0,True
+bilstm - keyword_rule,record_f1,-0.1293,-0.1827,-0.0725,0.0,True
+bilstm - keyword_rule,complete_record_accuracy,-0.0138,-0.0488,0.0244,0.215,False
+bilstm - tfidf_logreg,action_f1,0.0235,-0.0321,0.0819,0.799,False
+bilstm - tfidf_logreg,task_span_f1,-0.0387,-0.0955,0.0227,0.107,False
+bilstm - tfidf_logreg,deadline_span_f1,-0.0866,-0.1864,0.012,0.042,False
+bilstm - tfidf_logreg,overall_span_f1,-0.0565,-0.1098,0.0039,0.036,False
+bilstm - tfidf_logreg,record_f1,-0.0565,-0.1038,-0.0053,0.016,True
+bilstm - tfidf_logreg,complete_record_accuracy,-0.0552,-0.0839,-0.0244,0.0,True

@@ -26,3 +26,8 @@ models/**/*.pt
 models/**/*.bin
 models/**/*.ckpt
 *.zip
+
+# Stage 3: pretrained embeddings are downloaded locally (scripts/neural/prepare_embeddings.py)
+data/embeddings/
+# Stage 3: the frozen BiLSTM checkpoints are small and committed so the freeze is verifiable
+!models/neural/*.pt

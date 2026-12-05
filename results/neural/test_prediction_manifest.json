@@ -1,0 +1,22 @@
+{
+  "finished_at_utc": "2026-12-05T22:06:09+00:00",
+  "status": "success",
+  "dataset_version": "0.1.0",
+  "input": {
+    "path": "data/processed/test_inputs.jsonl",
+    "sha256": "1b9ae28c055e39cdfb615899d934e996e44b1994634a2d5ad3bd9a87595fb0c9",
+    "count": 290
+  },
+  "freeze": {
+    "path": "docs/model_freeze_neural.json",
+    "sha256": "4cc46398d554e3e27dcbee6092de840c103729a87adb5b3cbef239658b34e04f"
+  },
+  "predictions": {
+    "bilstm": {
+      "path": "results/neural/test_bilstm.jsonl",
+      "sha256": "85a1ed9340aac31deec0c3b5e608b5fc47cadb03c298e4a4f7e9d15f389e2bfd",
+      "count": 290
+    }
+  },
+  "validated_against_label_free_inputs": true
+}

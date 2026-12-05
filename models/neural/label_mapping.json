@@ -1,0 +1,16 @@
+{
+  "labels": [
+    "O",
+    "B-TASK",
+    "I-TASK",
+    "B-DEADLINE",
+    "I-DEADLINE"
+  ],
+  "label_to_id": {
+    "O": 0,
+    "B-TASK": 1,
+    "I-TASK": 2,
+    "B-DEADLINE": 3,
+    "I-DEADLINE": 4
+  }
+}
