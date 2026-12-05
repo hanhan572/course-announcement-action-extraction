@@ -1,0 +1,86 @@
+{
+  "frozen_at_utc": "2026-12-05T09:02:20+00:00",
+  "authentic_test_gold_used": false,
+  "authentic_test_text_used_to_select_models": false,
+  "method": "Classical methods selected using the released synthetic train and validation splits.",
+  "training_run_sha256": "e674d4e9cf7b0d9d7afc4b789576b9123301ebb360bca7e12aff05dd05689207",
+  "dataset_version": "0.1.0",
+  "dataset_tag": "stage1-data-final",
+  "data_sha256": {
+    "train.jsonl": "fcd641008b86b83dc4481990004755fd0bc00f4d4118481e84ef956501bbdf99",
+    "validation.jsonl": "0b10e6a23590a7c7845db847c697753125f26ab32583a2a3de318028ee0bf031"
+  },
+  "config_sha256": "14f0e71e0936a40c1c78f0420b76582f15dfadbe4ab953013cb263507d28b4cb",
+  "environment": {
+    "python": "3.11.18",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.6.0",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.7",
+    "pytest": "8.4.2"
+  },
+  "seed": 42,
+  "selection_metric": "validation_action_f1",
+  "selection": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 1,
+    "class_weight": "balanced",
+    "C": 32.0,
+    "threshold": 0.65,
+    "f1": 0.9571984435797666,
+    "precision": 0.9571984435797666,
+    "recall": 0.9571984435797666
+  },
+  "pipeline_settings": {
+    "solver": "liblinear",
+    "max_iter": 2000,
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "training_counts": {
+    "announcements": 870,
+    "sentences": 3699
+  },
+  "candidate_fits": 32,
+  "candidate_threshold_evaluations": 224,
+  "method_sha256": {
+    "configs/baselines.yaml": "14f0e71e0936a40c1c78f0420b76582f15dfadbe4ab953013cb263507d28b4cb",
+    "docs/data_release_manifest.json": "e586180f1b8d37a4547571528a0900b613bb33908b266cee305bf73a8d41bb29",
+    "requirements-baselines.txt": "cdaacbf419cd94b3bb1ca5b6d83d1d682f4e72ee6a601cb61d0f3482f486175c",
+    "scripts/baselines/reporting.py": "0897bb34f841f93e01805eb8112fa771d4fe1454f0770d797eaf70ef55472d8a",
+    "scripts/baselines/run.py": "d23966578237a643e323a3453eac54492d96fa7ddd8e8099b2b7eca9c8476d77",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/baselines/__init__.py": "10362790953a592f751ed8e40fb424780ba4a9b92d93fff5add5742fa0878ba3",
+    "src/baselines/predict.py": "6cda77d85b177591ba9c89836054635ba6140d6cb095b2b4830059f23d4f5b11",
+    "src/baselines/rules.py": "378aa13cabf3515b5e7400850d6767441c80e44dbc44f7c82ce2cf11eda3ae73",
+    "src/baselines/train.py": "0c180c529fda4e05558fb5f2ebad1fdf2dcedb9af97e53923f696103fddffeee",
+    "src/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data/records.py": "4ffcfd4c2124c54eb30a671ba2b41069116cd401e00d68784d4ee2dd4c78040e",
+    "src/data/validate.py": "099c65228ee23dbf5b1ffd3649e26aeae3d076012cfbfe174fc93cc5af29903e",
+    "src/evaluation/__init__.py": "56c3ac35eaa7d6fe0f24b1f88507549bb0f4621b4eb50c37458ea807b9e6aaa0",
+    "src/evaluation/metrics.py": "02da0c51ababfe75a3bca3d26e97f83fa1e35cb32da71d774b2e2191ad68cf3c",
+    "src/evaluation/validate_predictions.py": "c258306551f3b76b963a49286973462a4327f0e166fc1538cb0ace3c5f423bd2",
+    "src/postprocessing/__init__.py": "f6178c08d95dd6fce631a6423b462e45c33b7c86aecbae4deddc5bf74dd47c9a",
+    "src/postprocessing/link_tasks.py": "5f2b1293e6769b6af54d223abe30a8e990ea2911b51594e6ec83d06f42b6f401",
+    "src/postprocessing/normalize_dates.py": "1a7c08b4e387240cc437fb5950655bb16edcee2bffbae6581ca60f74a99eaaf1"
+  },
+  "model_sha256": "88e31f63fb1fa47063119fe609770d576e6bfac6cfa031bb1666f4ae47da2c2b",
+  "validation_artifact_sha256": {
+    "fig01_validation_f1.png": "f2a339b065ab406ee66766b31090bea48a911b4227c0ec7013fc3fd3389c8052",
+    "fig02_confusion_matrices.png": "3a8016ee86880553108f1ede46fd0f13b5f4d5753d5195752125dfc34bb0600f",
+    "fig03_tfidf_features.png": "1634ef878a272eb9a6b764ba0a919422b6db65e96b6217c1d001309bfe579a2e",
+    "tfidf_coefficients.csv": "ba94450ad6f60e4ecbabbd20da0755f622ae9439be26dd471568554071883198",
+    "tfidf_validation_search.csv": "38e0048327bdede80985cb1f08062bf138a4e0e851860173cffcbcd532d4ede1",
+    "validation_keyword_rule.jsonl": "c1d85b19550dafe67383592a9b74754c08fcb8fc051477820ae0c9f3c85661d9",
+    "validation_keyword_rule_metrics.json": "d0aab031d3d7afc6c185f6f8ebf2a419e2180102b8b62a46c0848312571ad939",
+    "validation_metrics.csv": "788bf050dcd764603d88624a49ba910c4f71c2d0401e1fe6b720a82f706efff1",
+    "validation_tfidf_logreg.jsonl": "889a1f1f45a33f183a55906040dd138c0f8ecc2cb5ab3c4f91b1d50cbb438cad",
+    "validation_tfidf_logreg_metrics.json": "56d9f8363f34ede7076483710bc133e088f4df6b3980a0e09f61fa026f8b63ac"
+  }
+}

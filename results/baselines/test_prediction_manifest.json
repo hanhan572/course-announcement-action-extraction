@@ -1,0 +1,27 @@
+{
+  "finished_at_utc": "2026-12-05T09:02:21+00:00",
+  "status": "success",
+  "dataset_version": "0.1.0",
+  "input": {
+    "path": "data/processed/test_inputs.jsonl",
+    "sha256": "1b9ae28c055e39cdfb615899d934e996e44b1994634a2d5ad3bd9a87595fb0c9",
+    "count": 290
+  },
+  "freeze": {
+    "path": "docs/model_freeze_baselines.json",
+    "sha256": "57dc4c0cbb0087855432589d2c5b68849e85643d055b2a8ccd2a37bcd324b644"
+  },
+  "predictions": {
+    "keyword_rule": {
+      "path": "results/baselines/test_keyword_rule.jsonl",
+      "sha256": "09f19675a0ccd1feaed1a0da3d49aa01f2f13bed897553c8eefba9e7284d669a",
+      "count": 290
+    },
+    "tfidf_logreg": {
+      "path": "results/baselines/test_tfidf_logreg.jsonl",
+      "sha256": "3b7995f213536ae267a906b18a688bcec2dd91582937b8d0f1aee2205af5eba6",
+      "count": 290
+    }
+  },
+  "validated_against_label_free_inputs": true
+}
