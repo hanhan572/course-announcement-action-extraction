@@ -76,6 +76,7 @@ def main():
 
     if (ROOT / 'data/processed/test_gold.jsonl').exists():
         step('Final common evaluation', [PY, '-m', 'scripts.integration.evaluate_all'])
+        step('Domain-shift statistics', [PY, '-m', 'scripts.integration.domain_shift'])
         step('Error analysis', [PY, '-m', 'scripts.integration.error_analysis'])
         step('Figures', [PY, '-m', 'scripts.integration.make_figures'])
     else:

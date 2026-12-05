@@ -1,0 +1,74 @@
+{
+  "action_classification": {
+    "precision": 0.5217391304347826,
+    "recall": 0.5133689839572193,
+    "f1": 0.5175202156334232,
+    "true_positive": 96,
+    "predicted_count": 184,
+    "gold_count": 187,
+    "accuracy": 0.8857689853222719,
+    "confusion_matrix": [
+      [
+        1292,
+        88
+      ],
+      [
+        91,
+        96
+      ]
+    ],
+    "n_sentences": 1567,
+    "n_positive_sentences": 187
+  },
+  "entity_extraction": {
+    "overall": {
+      "precision": 0.15789473684210525,
+      "recall": 0.13333333333333333,
+      "f1": 0.14457831325301204,
+      "true_positive": 36,
+      "predicted_count": 228,
+      "gold_count": 270
+    },
+    "TASK": {
+      "precision": 0.11413043478260869,
+      "recall": 0.10824742268041238,
+      "f1": 0.1111111111111111,
+      "true_positive": 21,
+      "predicted_count": 184,
+      "gold_count": 194
+    },
+    "DEADLINE": {
+      "precision": 0.3409090909090909,
+      "recall": 0.19736842105263158,
+      "f1": 0.25,
+      "true_positive": 15,
+      "predicted_count": 44,
+      "gold_count": 76
+    }
+  },
+  "task_records": {
+    "precision": 0.06486486486486487,
+    "recall": 0.061855670103092786,
+    "f1": 0.0633245382585752,
+    "true_positive": 12,
+    "predicted_count": 185,
+    "gold_count": 194,
+    "accuracy": 0.5689655172413793,
+    "exact_announcement_count": 165,
+    "n_announcements": 290,
+    "n_announcements_with_gold_tasks": 109,
+    "accuracy_with_gold_tasks": 0.03669724770642202,
+    "exact_with_gold_tasks_count": 4
+  },
+  "deadline_normalization": {
+    "matched_span_count": 15,
+    "resolvable_gold_count": 11,
+    "correct_resolvable_count": 10,
+    "accuracy": 0.9090909090909091,
+    "unresolved_prediction_count": 2,
+    "ambiguous_gold_count": 4,
+    "correct_ambiguous_count": 1,
+    "ambiguous_accuracy": 0.25,
+    "unscored_gold_count": 0
+  }
+}

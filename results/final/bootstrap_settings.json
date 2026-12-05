@@ -1,0 +1,7 @@
+{
+  "resamples": 1000,
+  "seed": 42,
+  "unit": "group_id (282 authentic groups; 290 announcements)",
+  "paired": true,
+  "interval": "percentile 2.5-97.5"
+}

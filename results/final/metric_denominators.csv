@@ -1,0 +1,7 @@
+split,model,sentences,gold_actionable_sentences,gold_task_spans,predicted_task_spans,gold_deadline_spans,predicted_deadline_spans,gold_task_records,predicted_task_records,announcements,announcements_with_gold_tasks,matched_deadline_spans,resolvable_matched,correct_resolvable,ambiguous_matched,correct_ambiguous,unresolved_predictions_on_matched
+validation,keyword_rule,918,257,267,270,237,210,267,270,218,196,208,185,185,23,23,23
+validation,tfidf_logreg,918,257,267,247,237,203,267,247,218,196,202,179,179,23,23,23
+validation,bilstm,918,257,267,256,237,210,267,257,218,196,203,186,186,17,17,17
+test,keyword_rule,1567,187,194,158,76,43,194,159,290,109,24,17,15,7,4,6
+test,tfidf_logreg,1567,187,194,73,76,25,194,73,290,109,17,11,10,6,3,4
+test,bilstm,1567,187,194,184,76,44,194,185,290,109,15,11,10,4,1,2

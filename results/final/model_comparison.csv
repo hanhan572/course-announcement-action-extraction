@@ -1,0 +1,4 @@
+model,action_precision,action_recall,action_f1,action_accuracy,task_span_f1,deadline_span_f1,overall_span_f1,record_precision,record_recall,record_f1,complete_record_accuracy,complete_record_accuracy_with_gold_tasks,normalization_accuracy_resolvable
+keyword_rule,0.62,0.4973,0.5519,0.9036,0.2386,0.4034,0.2803,0.2138,0.1753,0.1926,0.5828,0.0826,0.8824
+tfidf_logreg,0.557,0.4439,0.494,0.8915,0.1498,0.3366,0.2011,0.2192,0.0825,0.1199,0.6241,0.0459,0.9091
+bilstm,0.5217,0.5134,0.5175,0.8858,0.1111,0.25,0.1446,0.0649,0.0619,0.0633,0.569,0.0367,0.9091
