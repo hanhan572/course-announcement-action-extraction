@@ -1,0 +1,60 @@
+# Stage 3 neural configuration (BiLSTM classifier + BiLSTM BIO tagger).
+# Every choice below is selected or fixed using synthetic train/validation only.
+random_seed: 42
+device: cpu            # cpu | auto (cuda > mps > cpu). CPU is the reproducible default.
+
+embeddings:
+  source: GloVe 6B (Wikipedia 2014 + Gigaword 5), Stanford NLP
+  version: glove.6B.100d
+  dimension: 100
+  url: https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip
+  fallback_url: https://nlp.stanford.edu/data/glove.6B.zip
+  zip_member: glove.6B.100d.txt
+  local_path: data/embeddings/glove.6B.100d.txt   # git-ignored
+  # Predefined vocabulary policy (fixed before any experiment):
+  # vocabulary = every lowercased training token  +  the N most frequent GloVe words.
+  # No validation or test text is used to build the vocabulary.
+  glove_top_n: 50000
+  unk_init_std: 0.4      # seeded N(0, std) for training words that GloVe does not cover
+  lowercase: true
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0
+  max_epochs: 25
+  patience: 4            # early stopping on the selection metric
+  grad_clip: 5.0
+  optimizer: adam
+
+classifier:
+  selection_metric: validation_action_f1
+  search:                # small validation-based grid
+    hidden_dim: [64, 128]
+    dropout: [0.3, 0.5]
+    freeze_embeddings: [true, false]
+  pos_weight: balanced   # BCE pos_weight = n_negative / n_positive on training sentences
+  thresholds: [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7]
+
+tagger:
+  selection_metric: validation_strict_span_f1
+  # Raised from 25 after the first synthetic-validation run: 7 of 8 tagger configurations reached their best
+  # epoch at 21-24 of 25 (still improving). Early stopping (patience below) still ends training.
+  max_epochs: 60
+  context: announcement  # tag whole announcements so deadlines in neighbouring sentences see the task
+  search:
+    hidden_dim: [64, 128]
+    dropout: [0.3, 0.5]
+    freeze_embeddings: [true, false]
+
+pipeline:
+  # Candidate task-filtering policies compared on synthetic validation (complete-record F1).
+  policies: [no_gating, gate_tasks_by_classifier]
+  # DEADLINE spans are never gated by the classifier: a deadline often sits in an informational
+  # sentence ("It is due tomorrow."). As in the classical pipeline, deadlines that the shared
+  # linker does not attach to any task are dropped from the final prediction.
+  drop_unlinked_deadlines: true
+
+ablation:
+  # Validation-only: the selected architectures re-trained with randomly initialized embeddings.
+  random_embeddings: true

@@ -1,0 +1,39 @@
+{
+  "model_name": "bilstm",
+  "embedding": "glove.6B.100d",
+  "embedding_dim": 100,
+  "lowercase": true,
+  "tokenizer": "\\w+(?:['’]\\w+)*|[^\\w\\s]",
+  "classifier": {
+    "hidden_dim": 128,
+    "dropout": 0.5,
+    "freeze_embeddings": false,
+    "architecture": "embedding -> dropout -> BiLSTM(1 layer) -> masked mean+max pooling -> dropout -> linear",
+    "loss": "BCEWithLogitsLoss",
+    "pos_weight": 3.0206520557403564,
+    "best_epoch": 8
+  },
+  "tagger": {
+    "hidden_dim": 128,
+    "dropout": 0.5,
+    "freeze_embeddings": false,
+    "architecture": "embedding -> dropout -> BiLSTM(1 layer) over the whole announcement -> dropout -> linear(5)",
+    "loss": "token cross-entropy, padding ignored",
+    "best_epoch": 35,
+    "decoding": "argmax; I-X not continuing X becomes B-X; spans closed at sentence boundaries"
+  },
+  "classification_threshold": 0.7,
+  "inference_policy": "gate_tasks_by_classifier",
+  "drop_unlinked_deadlines": true,
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 25,
+    "patience": 4,
+    "grad_clip": 5.0,
+    "optimizer": "adam"
+  },
+  "seed": 42,
+  "device": "cpu"
+}
