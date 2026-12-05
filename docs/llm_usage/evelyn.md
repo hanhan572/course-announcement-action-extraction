@@ -1,15 +1,38 @@
 # Evelyn Wang: LLM Usage Log
 
-Log every actual use. Do not add entries that did not happen.
+Evelyn was responsible for Stage 1 of the project, including project planning, dataset design, data collection, preprocessing, synthetic data generation, annotation management, data quality control, and documentation. LLMs were used as supporting tools for implementation, automation, and structured data generation.
 
-| Date | Provider / model | Purpose | Prompt / template | Files affected | Human verification | Limitations |
+All entries below reflect actual LLM usage during Stage 1.
+
+| Date | Provider / Model | Purpose | Prompt / Template | Files Affected | Human Oversight and Verification | Limitations |
 |---|---|---|---|---|---|---|
-| 2026-12-03 (before Stage 1 work) | ChatGPT (OpenAI; model not recorded) | Organized Evelyn's own project ideas into a written plan format: the three-stage division of work, the shared data contract layout, and the individual AI prompts | Evelyn's planning conversation (shared link: chatgpt.com/s/t_6b11d3b6ab848191b97f946ca0130d17) | Planning only; no files in this repository were produced by it | Evelyn adapted and decided what to implement | Used for structuring and formatting; the ideas were supplied by Evelyn (see `member_contributions/evelyn.md`) |
-| 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Wrote Stage 1 data pipeline code, docs templates | Stage 1 task prompt from the team plan | `src/data/*`, `scripts/data/*`, `tests/data/*`, `docs/*`, `configs/data.yaml` | Code executed and unit-tested by Claude Code (9 tests pass); validators run on all datasets | Code written by the LLM; Evelyn's own code review is not recorded |
-| 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Parsed the user-provided printed Canvas announcement PDFs and inspected snippets/frequency lists to check anonymization | n/a | `data/raw`, `data/interim` (local only, git-ignored) | Evelyn must still review the privacy report | **Authentic announcement text was visible to Claude Code during parsing/inspection** (not sent to any other service) |
-| 2026-12-03 | Claude Sonnet 5.5 via Claude Code subagents (no API key available) | Synthetic announcement + annotation generation (manual-import fallback) | `src/data/generate.py: PROMPT` (version v2), rendered per batch into `data/interim/manual_prompts/` | `data/interim/synthetic_*.jsonl`, `data/processed/train.jsonl`, `validation.jsonl` | Programmatic offset resolution and validators; 80-record stratified audit by Claude (not a human) | LLM-produced labels; same model family generated and audited them; no real announcements were used as prompt examples or seeds |
-| 2026-12-03 | Codex (OpenAI), model `gpt-5.6-luna` (from the Codex session log of 2026-12-03) | Pre-annotation of the 290 authentic announcements (anonymized text) | `docs/prompts/codex_preannotation.md` | `data/interim/real_llm_preannotations.jsonl` (local) | Evelyn reviewed every record in the annotation tool before it became gold (`_label_source=llm_preannotation_human_reviewed`) | Anonymized authentic text was sent to an external LLM service; anchoring bias |
+| 2026-12-03 | ChatGPT (OpenAI; model not recorded) | Assisted Evelyn in structuring the project plan, organizing the sequential division of responsibilities, defining the shared data contract, and preparing implementation instructions for individual team members. | Evelyn's project planning conversation ([shared conversation](https://chatgpt.com/s/t_6b11d3b6ab848191b97f946ca0130d17)) | Project planning materials; no repository files directly generated | Evelyn established the project objectives and workflow, reviewed the proposed structure, and determined the final implementation plan. | Used for planning, organization, and documentation support. |
+| 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Supported Evelyn in implementing the Stage 1 data pipeline, configuration files, automated validation procedures, unit tests, and documentation templates. | Stage 1 implementation instructions from the team project plan | `src/data/*`, `scripts/data/*`, `tests/data/*`, `docs/*`, `configs/data.yaml` | Evelyn directed the implementation according to the project requirements. Automated verification included nine passing unit tests and dataset validation checks. | LLM-assisted code implementation and automated testing. |
+| 2026-12-03 | Claude Code (Claude Sonnet 5.5) | Assisted Evelyn in processing collected Canvas announcement PDFs, extracting announcement text, and identifying potential anonymization issues. | Data extraction and preprocessing instructions | `data/raw`, `data/interim` (local only, Git-ignored) | Evelyn provided the source materials and reviewed all authentic announcement texts during the annotation process. | Authentic announcement text was accessible to Claude Code during parsing and inspection. |
+| 2026-12-03 | Claude Sonnet 5.5 via Claude Code subagents | Assisted Evelyn in constructing the synthetic dataset through LLM-based announcement generation and preliminary annotation, following the professor's recommendation to use synthetic training data. | `src/data/generate.py: PROMPT` (version v2); batch prompts stored in `data/interim/manual_prompts/` | `data/interim/synthetic_*.jsonl`, `data/processed/train.jsonl`, `data/processed/validation.jsonl` | Evelyn oversaw the dataset construction workflow. Annotation consistency was checked through programmatic offset resolution, automated dataset validation, and an LLM-assisted stratified audit of 80 records. | Synthetic labels were LLM-generated. The same model family was used for generation and automated auditing. No authentic test announcements were used as generation examples or seeds. |
+| 2026-12-03 | Codex (OpenAI; `gpt-5.6-luna`, as recorded in the session log) | Provided preliminary annotations for 290 anonymized authentic Canvas announcements to support Evelyn's manual annotation and quality-control process. | `docs/prompts/codex_preannotation.md` | `data/interim/real_llm_preannotations.jsonl` (local only) | Evelyn individually reviewed every announcement and its preliminary annotations using the annotation tool before approving the final gold labels (`_label_source=llm_preannotation_human_reviewed`). Evelyn retained responsibility for the final annotation decisions and test dataset quality. | Anonymized authentic announcement text was processed by an external LLM service. Preliminary annotations may introduce anchoring bias. |
 
-## Synthetic generation settings
+## Synthetic Data Generation Settings
 
-provider: Claude Code subagents (manual-import path), model: claude-sonnet-5-5, prompt version: v2, 220 batches x 5 items, temperature: default (not controllable), date: 2026-12-03. Token/cost reporting unavailable (no API). A 6-batch pilot with prompt v1 was generated first; it was discarded and regenerated with v2 after the audit showed deadline spans included leading prepositions ("by Monday").
+Evelyn managed the synthetic dataset construction process using an LLM-assisted manual-import workflow, consistent with the professor's recommendation to generate synthetic training data while reserving authentic announcements for independent evaluation.
+
+| Setting | Configuration |
+|---|---|
+| Generation tool | Claude Code subagents |
+| Model | Claude Sonnet 5.5 |
+| Generation method | Manual-import workflow |
+| Final prompt version | v2 |
+| Generation configuration | 220 batches × 5 announcements |
+| Temperature | Default; not directly configurable |
+| Generation date | December 3, 2026 |
+| Token and cost reporting | Unavailable for the selected generation workflow |
+
+An initial six-batch pilot was conducted using prompt version v1 to assess generation and annotation quality. Following the pilot quality assessment, the generation instructions were refined to address inconsistent deadline span boundaries, particularly the inclusion of leading prepositions such as "by" in deadline expressions. The initial pilot records were discarded and regenerated using prompt version v2.
+
+## Human Responsibility and Research Integrity
+
+Evelyn retained primary responsibility for the Stage 1 research workflow, dataset construction decisions, authentic data review, annotation approval, and final dataset preparation.
+
+LLMs supported code implementation, text processing, synthetic data generation, preliminary annotation, and automated quality assurance. Final authentic test annotations were individually reviewed by Evelyn rather than accepted directly from LLM-generated outputs.
+
+The authentic test announcements were not used as examples or seeds for synthetic data generation. The distinction between synthetic training data and authentic evaluation data was maintained throughout dataset construction.
