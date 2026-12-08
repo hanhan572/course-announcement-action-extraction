@@ -23,7 +23,7 @@ best, the BiLSTM worst. Authentic labels are noisy (blind re-annotation task-rec
 ## Where things are
 
 * Reports: `docs/final_analysis.md`, `docs/neural_report.md`, `docs/baseline_report.md`
-* Official contributions + LLM document: `docs/final_contributions.md` (section 7 to fill after the video)
+* Official contributions + LLM document: `docs/final_contributions.md` (section 5 covers the presentation stage)
 * Figures and tables: `results/final/` (fig01–fig07, CSVs, `error_examples.md`, `metric_definitions.md`)
 * Presentation guide: `presentation/materials_index.md`; checklist: `docs/final_submission_checklist.md`
 * Demo: `streamlit run src/pipeline/demo_app.py` or `python -m src.pipeline.cli --model bilstm --text "..."`
@@ -39,5 +39,5 @@ freeze wording: `neural_report.md` §5.
 
 1. Build the 5–10 slide deck (suggested outline in `presentation/materials_index.md`).
 2. Record the 5–10 minute video, including the demo.
-3. Add a short factual note on slide/video work to `docs/final_contributions.md` section 7.
+3. Add a short factual note on slide/video work to `docs/final_contributions.md` section 5.
 4. Submit on Canvas after checking the exact deadline.

@@ -1,34 +1,29 @@
-# Jacey Dai: Contributions (Stage 3, Neural NLP and Final Integration)
+# Jacey Dai — Stage 3 contribution and team coordination
 
 Jacey owned Stage 3, the last technical stage: the neural model family, the final common evaluation of all three
-models, error analysis, the end-to-end demo and the final documentation. This page separates Jacey's own
-decisions from work an LLM agent executed under Jacey's direction (details in
-[`llm_usage/jacey.md`](../llm_usage/jacey.md)).
+models, error analysis, the demo and the final documentation. Jacey also coordinated the team and made slides
+7–10 of the presentation.
 
-Legend: **Jacey** = done or decided by Jacey; **Claude Code** = Claude Opus 5.5 coding agent run by Jacey.
+## Research decisions and own work
+- Specified the neural stage: GloVe 6B-100d embeddings, a BiLSTM sentence classifier and a BiLSTM BIO tagger
+  with dropout and early stopping, and model selection on synthetic validation only.
+- Set the evaluation order: freeze and publish the neural pipeline before fetching the sealed authentic labels,
+  and score all three models with Royce's frozen predictions and evaluator unchanged.
+- Read, ran and modified the Stage 3 code.
+- Checked the reported numbers, the error analysis and the figures against the result files, and wrote the
+  conclusions of the project.
+- Made slides 7–10 and wrote all of their content; wrote and edited the narration for them.
+- Coordinated the team across the four stages.
 
-## 1. Decisions owned by Jacey
-- Adopted the team's Stage 3 specification (GloVe + BiLSTM classifier + BiLSTM BIO tagger, dropout, early
-  stopping, synthetic-only selection) as the requirements for this stage.
-- Required the evaluation order: freeze the neural pipeline and publish the freeze before fetching the sealed
-  authentic labels; use Royce's frozen baseline predictions and evaluator unchanged.
-- Chose to complete the stage with an LLM coding agent and to publish it from Jacey's own GitHub account.
+## Implementation with Claude Code
+Claude Code (Claude Opus 5.5) implemented the neural preprocessing, both BiLSTM models, the validation searches,
+the embedding ablation, the freeze and label-free inference, the final evaluation with bootstrap intervals, the
+error-analysis script and figures, the CLI and Streamlit demo, the reproduction script and tests, and drafted the
+Stage 3 documents. For the video it captured the live demo and rendered Jacey's segment. Details:
+[LLM usage log](../llm_usage/jacey.md).
 
-## 2. Work executed by Claude Code under Jacey's direction
-- Neural preprocessing with the shared tokenizer, BIO conversion and offset-preserving decoding (round-trip
-  tested on every synthetic record); GloVe 6B-100d preparation script.
-- BiLSTM action classifier and BiLSTM BIO tagger (PyTorch, packed sequences, dropout, early stopping,
-  gradient clipping); 8-configuration validation grid for each; validation-selected threshold and task-filtering
-  policy; a random-embedding ablation on validation.
-- Neural freeze manifest, label-free authentic inference, then the final common evaluation of all three models
-  with group-level paired bootstrap intervals, synthetic-to-real comparison, rule-based error analysis and
-  presentation figures.
-- Unified CLI and Streamlit demo for all three models; one-command reproduction script; integration tests.
-- Neural report, final analysis, final contributions document, README, submission checklist, presentation
-  materials index and handoff summary.
-
-## 3. Verification
-- Data release, baseline freeze and baseline prediction hashes verified before use; authentic gold SHA-256
+## Verification
+- Release, baseline-freeze and baseline-prediction hashes verified before use; the authentic gold SHA-256 was
   checked against the release manifest after both freezes.
 - Full test suite (data, baselines, neural, integration) run before the final commit.
-- No independent human review of the Stage 3 code or of the error categories is recorded.
+- The error categories are rule-based heuristics; they were checked by Jacey but not annotated by a person.

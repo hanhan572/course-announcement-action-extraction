@@ -1,101 +1,72 @@
-# Work Process, Individual Contributions and LLM Usage
+# Work Process, Team Contributions and LLM Usage
 
-**Project:** Course Announcement Action Extraction (IDS703, Duke University, Custom Track)
-**Team:** Evelyn Wang, Royce Zhang, Jacey Dai
-**Repository:** https://github.com/hanhan572/course-announcement-action-extraction
+**Project:** Course Announcement Action Extraction (IDS703, Duke, Custom Track) · **Team:** Evelyn Wang, Royce
+Zhang, Jacey Dai · **Repository:** https://github.com/hanhan572/course-announcement-action-extraction
 
-## 1. Project overview
+## 1. Work process
 
-Students receive Canvas announcements that mix general information with required actions and deadlines. We built
-an NLP system that turns an announcement into a structured to-do list: it classifies each sentence as actionable
-or informational, extracts TASK and DEADLINE spans, links them, and normalizes dates. Following Prof.
-Sakaguchi's feedback, we trained only on LLM-generated synthetic announcements and evaluated on authentic
-announcements, asking: *can NLP models trained on LLM-generated synthetic data generalize to authentic course
-announcements?* Three approaches share one post-processing and evaluation stack: keyword rules, TF-IDF logistic
-regression, and GloVe embeddings with BiLSTM sentence classification and BIO sequence labeling. Results are in
-[`final_analysis.md`](final_analysis.md).
+Canvas announcements mix general information with required actions and deadlines. We set out to turn an
+announcement into a to-do list: classify each sentence as actionable or not, extract TASK and DEADLINE spans,
+link them, and normalize dates. Following Prof. Sakaguchi's feedback, we trained only on LLM-generated synthetic
+announcements and tested on 290 authentic ones, asking whether models trained on synthetic data generalize to
+real course announcements. We compared keyword rules, TF-IDF logistic regression, and GloVe + BiLSTM models on
+one shared post-processing and evaluation stack ([final analysis](final_analysis.md)).
 
-## 2. Work process
+The work was sequential, with one GitHub handoff per stage and fixed data contracts: **Stage 1** data (Evelyn),
+**Stage 2** classical baselines and shared evaluation (Royce), **Stage 3** neural models and final evaluation
+(Jacey), **Stage 4** slides and video (all). Authentic labels were kept in a separate `sealed/test-gold` branch
+and fetched once, only after both model families were frozen (`docs/model_freeze_*.json`). This is held-out
+evaluation by workflow, not a technically blind test.
 
-The technical work was strictly sequential, with one handoff per stage through GitHub and fixed data contracts:
+## 2. Team breakdown
 
-1. **Stage 1, Evelyn (data):** dataset design, collection, synthetic generation, annotation, release
-   (tag `stage1-data-final`) and [handoff](handoff_evelyn.md).
-2. **Stage 2, Royce (classical NLP and evaluation):** two baselines, shared extraction, linking, normalization,
-   prediction validator and evaluator; baselines frozen and authentic predictions produced without labels
-   ([handoff](handoff_royce.md), PR #1).
-3. **Stage 3, Jacey (neural NLP and integration):** BiLSTM models frozen on synthetic data, then the sealed
-   authentic labels were opened and all three models were scored with the shared evaluator
-   ([handoff](handoff_jacey.md)).
-4. **Stage 4, all members:** slides and video (see section 7).
+**Evelyn Wang (Stage 1, data).** Designed the dataset (synthetic training data plus an authentic test set),
+collected announcements from 20 courses, reviewed all 290 authentic labels after LLM pre-annotation, did a blind
+re-annotation of 29 announcements and adjudicated the disagreements, created the repository and published the
+release (870 train / 218 validation synthetic; 290 authentic test). [Details](member_contributions/evelyn.md)
 
-Test-label isolation was procedural: authentic labels lived only in the `sealed/test-gold` branch and were
-fetched once, after the baseline freeze (`docs/model_freeze_baselines.json`) and the neural freeze
-(`docs/model_freeze_neural.json`, pushed in its own commit before the fetch). This is held-out evaluation by
-workflow, not a technically blind test.
+**Royce Zhang (Stage 2, classical NLP and shared evaluation).** Specified the classical comparison and the shared
+prediction and evaluation contracts: keyword rules and TF-IDF logistic regression with one common extractor,
+exact-span and task-record scoring, and synthetic-only tuning before the freeze. Delivered the baselines, the
+shared linker and date normalizer, the validator and evaluator, the baseline freeze and the baseline report.
+[Details](member_contributions/royce.md)
 
-## 3. Individual contributions
+**Jacey Dai (Stage 3, neural NLP and final evaluation; team coordination).** Coordinated the team. Specified the
+neural stage (GloVe + BiLSTM classifier and BIO tagger, synthetic-only selection) and the evaluation order
+(freeze before opening the labels). Read, ran and modified the Stage 3 code; checked the reported numbers, the
+error analysis and the figures; and wrote the conclusions. Made slides 7–10, wrote all of their content, and
+wrote and edited the narration for them. [Details](member_contributions/jacey.md)
 
-### Evelyn Wang (Stage 1, data)
-Owned the research and data design (synthetic training data plus an authentic test set) and the release
-decisions. Collected announcement PDFs from 20 courses she can access, reviewed all 290 authentic labels after
-LLM pre-annotation, performed a blind re-annotation of 29 announcements and adjudicated the 10 disagreements,
-created the repository and published the release (870 train, 218 validation synthetic; 290 authentic test).
-Details: [`member_contributions/evelyn.md`](member_contributions/evelyn.md).
-
-### Royce Zhang (Stage 2, classical NLP and shared evaluation)
-Specified the classical comparison and the shared contracts. Delivered the keyword/rule classifier, the TF-IDF
-logistic regression classifier (selected on synthetic validation, threshold 0.65), the shared rule-based span
-extraction, task-deadline linker and date normalizer, the prediction validator and evaluator, the baseline
-freeze and the label-free authentic predictions, and the baseline report.
-Details: [`member_contributions/royce.md`](member_contributions/royce.md).
-
-### Jacey Dai (Stage 3, neural NLP and final integration)
-Delivered the GloVe 6B-100d embeddings, BiLSTM action classifier and BiLSTM BIO tagger with dropout and early
-stopping, the validation-based model and policy selection, an embedding ablation, the neural freeze and
-label-free authentic inference; then the final common evaluation of all three models with paired bootstrap
-intervals, the synthetic-to-real analysis, error analysis, figures, the CLI and Streamlit demo, the reproduction
-script, and the final documentation. Details: [`member_contributions/jacey.md`](member_contributions/jacey.md).
-
-## 4. LLM usage disclosure
+## 3. AI/LLM usage
 
 Full logs: [Evelyn](llm_usage/evelyn.md), [Royce](llm_usage/royce.md), [Jacey](llm_usage/jacey.md).
 
-| Use | Tool / model | Stage, member | Human role |
+| Use | Tool / model | Member | Human role |
 |---|---|---|---|
-| Project planning, stage prompts | ChatGPT (OpenAI; model not recorded) | Planning, Evelyn | Evelyn supplied the ideas and chose the plan |
-| Synthetic data generation and labels (1,100 generated, 1,088 accepted) | Claude Sonnet 5.5 via Claude Code subagents | 1, Evelyn | Programmatic offset checks; 80-record audit by Claude (not human) |
-| Data pipeline, annotation tool, validators, docs | Claude Code (Claude Sonnet 5.5) | 1, Evelyn | Evelyn directed; automated tests |
-| Authentic label pre-annotation | Codex (OpenAI, `gpt-5.6-luna`) | 1, Evelyn | Evelyn reviewed every record; blind subset check |
-| Baselines, shared post-processing and evaluator, tests, docs | Codex (OpenAI, GPT-6) | 2, Royce | Royce specified requirements; no independent code review recorded |
-| Neural models, training, freeze, final evaluation, error analysis, demo, docs | Claude Code (Anthropic, Claude Opus 5.5) | 3, Jacey | Jacey specified requirements and the sealing order; no independent code review recorded |
+| Project and stage planning; video plan | ChatGPT (OpenAI; model not recorded) | Evelyn; all | Members set goals and chose the plan |
+| Synthetic data and labels (1,100 generated, 1,088 kept) | Claude Sonnet 5.5 (Claude Code subagents) | Evelyn | Programmatic offset checks; 80-record audit by Claude, not a person |
+| Data pipeline, annotation tool, validators, docs | Claude Code (Claude Sonnet 5.5) | Evelyn | Evelyn directed; automated tests |
+| Authentic label pre-annotation | Codex (OpenAI, `gpt-5.6-luna`) | Evelyn | Evelyn reviewed every record; blind subset check |
+| Baselines, shared post-processing and evaluator, tests, docs | Codex (OpenAI, GPT-6) | Royce | Royce specified requirements; no independent code review recorded |
+| Neural code, training runs, freeze, evaluation, error analysis, demo, draft docs | Claude Code (Claude Opus 5.5) | Jacey | Jacey specified requirements; read, ran and modified the code; checked numbers, errors and figures |
+| Jacey's video segment: demo screen capture, rendering, first narration draft | Claude Code (Claude Opus 5.5) | Jacey | Jacey made slides 7–10 and rewrote the narration |
 
-No LLM produced any model prediction that is scored in this project: all predictions come from the locally run
-keyword rules, scikit-learn model and PyTorch BiLSTM. Authentic announcement text was processed by Claude Code
-(parsing, Stage 1; error analysis after the freeze, Stage 3) and by Codex (pre-annotation, Stage 1).
+No LLM produced a scored prediction: all predictions come from the locally run keyword rules, scikit-learn model
+and PyTorch BiLSTM. Authentic announcement text was processed by Claude Code (parsing in Stage 1; error analysis
+after the freeze in Stage 3) and by Codex (pre-annotation in Stage 1).
 
-## 5. Human verification and reproducibility
+## 4. Verification, privacy and integrity
 
-- Every authentic label was reviewed by Evelyn; intra-annotator agreement on a blind 29-announcement subset was
-  low (sentence kappa 0.34), so authentic scores are interpreted cautiously.
-- Every stage verified the data release SHA-256 hashes; each freeze manifest records data, code, configuration
-  and model hashes; the final evaluation re-checks the authentic gold hash and the frozen prediction hashes.
-- Automated tests cover the data contract, baselines, evaluator, neural preprocessing and the integrated
-  pipeline. `python -m scripts.integration.reproduce_experiments` re-runs validation, tests, retraining into a
-  separate directory, label-free inference and (with authorized gold access) the final evaluation.
-- Code written by LLM agents was checked through these tests and contract validators; independent line-by-line
-  human code review is not recorded for Stages 2 and 3.
+- Every authentic label was reviewed by Evelyn. Agreement on the blind 29-announcement subset was low (sentence
+  kappa 0.34), so authentic scores are read cautiously.
+- Each stage checked the release SHA-256 hashes; each freeze manifest records data, code, configuration and model
+  hashes; the final evaluation re-checks the gold and frozen-prediction hashes. Automated tests cover every stage,
+  and `python -m scripts.integration.reproduce_experiments` reruns the pipeline.
+- Authentic data was heuristically anonymized; raw data stays local. Synthetic generation never used authentic
+  announcements as seeds. No model, threshold or rule was changed after the labels were opened.
 
-## 6. Data privacy and research integrity
+## 5. Presentation stage
 
-Authentic announcements were heuristically anonymized; raw data stays local and git-ignored. The anonymized
-authentic inputs are public in the repository by the owner's decision; authentic labels are kept in a separate
-branch and the gold file is git-ignored locally. Synthetic generation never used authentic announcements as
-seeds. No model, threshold, rule or policy was changed after the authentic labels were opened; one pre-freeze
-change (the tagger's epoch cap) was made on synthetic validation evidence and is documented in
-[`neural_report.md`](neural_report.md).
-
-## 7. Presentation stage (to be completed after Stage 4)
-
-> Placeholder for a short factual note on who prepared which slides, who recorded which part of the video, and
-> any LLM use during slide/video preparation. Do not fill in before that work has happened.
+Each member made and presented their own slides: Evelyn slides 1–4 (problem and data), Royce slides 5–6
+(classical baselines) and Jacey slides 7–10 (neural model, results and demo). Jacey coordinated the deck and
+the video. Jacey's segment includes a live run of the frozen BiLSTM in the project's Streamlit demo. LLM use in this stage is listed in the last two rows of the table above.

@@ -7,7 +7,7 @@
 | 1 | Slide deck, 5–10 slides | **To do (Stage 4, all members)** | `presentation/` (materials index: [`presentation/materials_index.md`](../presentation/materials_index.md)) |
 | 2 | Presentation video, 5–10 minutes | **To do (Stage 4, all members)** | link to be added in `presentation/` |
 | 3 | All project code | Done | this repository (`main`) |
-| 4 | Work process, contributions and LLM usage document | Done, except the presentation-stage note (section 7) | [`docs/final_contributions.md`](final_contributions.md) |
+| 4 | Work process, contributions and LLM usage document | Done | [`docs/final_contributions.md`](final_contributions.md) |
 
 Verify the exact Canvas deadline and submission format before submitting.
 
@@ -31,4 +31,4 @@ Verify the exact Canvas deadline and submission format before submitting.
 - [x] Neural report, final analysis, contributions, LLM logs, README, reproduction script
 - [x] No credentials, raw Canvas data, or authentic gold committed (`test_gold.jsonl` stays git-ignored)
 - [ ] Slides and video (Stage 4)
-- [ ] Short factual presentation-stage note in `final_contributions.md` section 7 (after Stage 4)
+- [x] Presentation-stage note in `final_contributions.md` section 5
