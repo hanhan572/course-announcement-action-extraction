@@ -1,6 +1,7 @@
 # Presentation Materials Index
 
-Everything below already exists in the repository; the slides and video are still to be made together.
+Repository materials used for the final slides and video. The final deck has 10 slides: Evelyn presents
+slides 1–4, Royce slides 5–6 and Jacey slides 7–10; the slides and video are submitted separately.
 
 ## Figures
 
@@ -20,7 +21,7 @@ Tables: `results/final/model_comparison.csv`, `validation_test_comparison.csv`, 
 `paired_bootstrap_differences.csv`, `domain_shift_statistics.csv`, `error_category_summary.csv`.
 Error examples: `results/final/error_examples.md`.
 
-## Suggested 8-slide structure and presenter
+## Original suggested structure (planning draft; the final deck has 10 slides)
 
 | Slide | Content | Suggested presenter |
 |---|---|---|
