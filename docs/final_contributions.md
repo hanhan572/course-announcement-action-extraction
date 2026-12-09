@@ -43,12 +43,13 @@ Full logs: [Evelyn](llm_usage/evelyn.md), [Royce](llm_usage/royce.md), [Jacey](l
 
 | Use | Tool / model | Member | Human role |
 |---|---|---|---|
-| Project and stage planning; video plan | ChatGPT (OpenAI; model not recorded) | Evelyn; all | Members set goals and chose the plan |
+| Project and stage planning; slide design, reference checking and video-production prompts | ChatGPT (OpenAI; model not recorded) | Evelyn; all | Members set goals and chose the plan |
 | Synthetic data and labels (1,100 generated, 1,088 kept) | Claude Sonnet 5.5 (Claude Code subagents) | Evelyn | Programmatic offset checks; 80-record audit by Claude, not a person |
 | Data pipeline, annotation tool, validators, docs | Claude Code (Claude Sonnet 5.5) | Evelyn | Evelyn directed; automated tests |
 | Authentic label pre-annotation | Codex (OpenAI, `gpt-5.6-luna`) | Evelyn | Evelyn reviewed every record; blind subset check |
 | Baselines, shared post-processing and evaluator, tests, docs | Codex (OpenAI, GPT-6) | Royce | Royce specified requirements; no independent code review recorded |
 | Neural code, training runs, freeze, evaluation, error analysis, demo, draft docs | Claude Code (Claude Opus 5.5) | Jacey | Jacey specified requirements; read, ran and modified the code; checked numbers, errors and figures |
+| Presentation content organization and wording | ChatGPT (OpenAI; model not recorded) | Evelyn; Royce | Members supplied the technical content and narrative logic; ChatGPT refined organization and expression |
 | Jacey's video segment: demo screen capture, rendering, first narration draft | Claude Code (Claude Opus 5.5) | Jacey | Jacey made slides 7–10 and rewrote the narration |
 
 No LLM produced a scored prediction: all predictions come from the locally run keyword rules, scikit-learn model
@@ -69,4 +70,4 @@ after the freeze in Stage 3) and by Codex (pre-annotation in Stage 1).
 
 Each member made and presented their own slides: Evelyn slides 1–4 (problem and data), Royce slides 5–6
 (classical baselines) and Jacey slides 7–10 (neural model, results and demo). Jacey coordinated the deck and
-the video. Jacey's segment includes a live run of the frozen BiLSTM in the project's Streamlit demo. LLM use in this stage is listed in the last two rows of the table above.
+the video. Jacey's segment includes a live run of the frozen BiLSTM in the project's Streamlit demo. Evelyn and Royce supplied their own presentation content and logic, using ChatGPT to organize and refine its expression. All three video segments were combined into the final presentation. The slides and video are provided separately for submission.

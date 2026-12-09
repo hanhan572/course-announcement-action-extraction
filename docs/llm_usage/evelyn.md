@@ -2,7 +2,7 @@
 
 Evelyn was responsible for Stage 1 of the project, including project planning, dataset design, data collection, preprocessing, synthetic data generation, annotation management, data quality control, and documentation. LLMs were used as supporting tools for implementation, automation, and structured data generation.
 
-All entries below reflect actual LLM usage during Stage 1.
+The following sections document actual LLM usage during Stage 1 and Stage 4.
 
 | Date | Provider / Model | Purpose | Prompt / Template | Files Affected | Human Oversight and Verification | Limitations |
 |---|---|---|---|---|---|---|
@@ -36,3 +36,10 @@ Evelyn retained primary responsibility for the Stage 1 research workflow, datase
 LLMs supported code implementation, text processing, synthetic data generation, preliminary annotation, and automated quality assurance. Final authentic test annotations were individually reviewed by Evelyn rather than accepted directly from LLM-generated outputs.
 
 The authentic test announcements were not used as examples or seeds for synthetic data generation. The distinction between synthetic training data and authentic evaluation data was maintained throughout dataset construction.
+
+## Stage 4: Presentation LLM Usage
+
+| Period | Provider / Model | Purpose | Human responsibility |
+|---|---|---|---|
+| Final presentation stage | ChatGPT (OpenAI; model not recorded) | Organized and refined presentation content and oral explanations for slides 1–4. | Evelyn supplied the technical content, research logic, and key findings, and retained responsibility for the final presentation. |
+| Final presentation stage | ChatGPT (OpenAI; model not recorded) | Assisted with slide layout, dataset visualization design, reference verification, slide review, and standardized video-production prompts for the three members. | Evelyn selected and reviewed the presentation materials and checked the factual claims. |

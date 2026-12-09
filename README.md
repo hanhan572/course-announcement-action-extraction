@@ -129,6 +129,20 @@ Large synthetic-to-real shift; small authentic test set from 20 courses; single-
 authentic labels with low intra-annotator agreement; rule-based linking and normalization; supplied sentence
 boundaries; one seed for the neural models. See [final analysis §12](docs/final_analysis.md).
 
+## Final Presentation
+
+The final presentation consists of a 10-slide deck and a combined
+video covering the contributions of all three team members.
+
+The slides and video are submitted separately through Canvas.
+
+- Evelyn Wang: slides 1–4, research motivation and dataset construction.
+- Royce Zhang: slides 5–6, classical baselines and evaluation.
+- Jacey Dai: slides 7–10, neural models, final results, and demonstration.
+
+See the [presentation materials index](presentation/materials_index.md)
+and [final contributions and LLM usage](docs/final_contributions.md).
+
 ## Documentation
 
 [Final contributions and LLM usage](docs/final_contributions.md) (official deliverable) ·
